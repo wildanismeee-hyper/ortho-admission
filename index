@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welldone Admission</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f7f7fb;
+  --sf: #fff;
+  --alt: #f8f8fc;
+  --bd: #e4e3ed;
+  --tx: #232238;
+  --mu: #63637a;
+  --pr: #5346aa;
+  --accent: #f0edff;
+  --accent-text: #47388d;
+  --hero: #eeebfc;
+  --paper: #eaf2ee;
+  --mint: #dff2e9;
+  --mint-ink: #23624e;
+  --danger: #a12b48;
+  --shadow: 0 2px 5px #24213f08;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171623;
+  --sf: #211f30;
+  --alt: #252336;
+  --bd: #3c3952;
+  --tx: #f4f1ff;
+  --mu: #bcb8d3;
+  --accent: #352c55;
+  --accent-text: #dfd5ff;
+  --hero: #2d2647;
+  --paper: #202d2b;
+  --mint: #263e36;
+  --mint-ink: #b1e6d0;
+  --danger: #ffacc1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #171623;
+    --sf: #211f30;
+    --alt: #252336;
+    --bd: #3c3952;
+    --tx: #f4f1ff;
+    --mu: #bcb8d3;
+    --accent: #352c55;
+    --accent-text: #dfd5ff;
+    --hero: #2d2647;
+    --paper: #202d2b;
+    --mint: #263e36;
+    --mint-ink: #b1e6d0;
+    --danger: #ffacc1;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--tx); font: 13px/1.4 "Inter", system-ui, sans-serif; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 16px; font-weight: 720; letter-spacing: -.02em; line-height: 1.2; }
+h2 { font-size: 15px; letter-spacing: -.02em; line-height: 1.2; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+button:disabled { cursor: default; opacity: .45; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.hidden { display: none !important; }
+.w { width: min(100% - 28px, 1340px); margin-inline: auto; }
+.site-header { background: var(--sf); border-bottom: 1px solid var(--bd); padding-top: env(safe-area-inset-top, 0px); position: sticky; top: 0; z-index: 40; }
+.hi, .brand, .acts, .row { display: flex; align-items: center; gap: 6px; }
+.hi { justify-content: space-between; min-height: 50px; padding-block: 6px; gap: 10px; }
+.brand { gap: 8px; }
+.brand b { display: block; font-size: 15px; letter-spacing: -.03em; line-height: 1.15; }
+.brand small { display: block; color: var(--mu); font-size: 10.5px; }
+.logo, .output-mark { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 8px; background: var(--pr); color: white; font-size: 16px; }
+.acts, .row { flex-wrap: wrap; }
+.btn { display: inline-flex; justify-content: center; align-items: center; gap: 4px; min-height: 32px; padding: 4px 10px; border: 1px solid transparent; border-radius: 7px; font-size: 12px; font-weight: 650; white-space: nowrap; transition: background .15s, box-shadow .15s; }
+.btn:hover:not(:disabled) { box-shadow: inset 0 0 0 100px #77739219; }
+.btn.icon { width: 32px; padding: 0; font-size: 16px; }
+.btn.sm { min-height: 26px; padding: 2px 7px; font-size: 11px; }
+.g { background: var(--sf); border-color: var(--bd); }
+.quiet { color: var(--mu); }
+.pr, .in { background: var(--pr); color: #fff; }
+.ro { background: #a52e4b; color: #fff; }
+main { padding-block: 12px 24px; }
+.overview { padding: 10px 14px; border: 1px solid var(--bd); border-radius: 12px; background: linear-gradient(115deg, var(--hero), var(--alt)); }
+.intro, .board-head, .board-search { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.meta { display: grid; grid-template-columns: minmax(140px, 1.25fr) minmax(130px, 1.1fr) minmax(105px, .85fr) auto; align-items: end; gap: 8px; max-width: 780px; margin-top: 8px; }
+.meta label, .f > label { display: block; font-size: 11px; font-weight: 650; color: var(--mu); }
+.meta input, .meta select { display: block; margin-top: 2px; font-weight: 600; color: var(--tx); }
+input, select, textarea { width: 100%; min-width: 0; min-height: 32px; padding: 4px 8px; background: var(--sf); border: 1px solid var(--bd); border-radius: 7px; font-size: 13px; }
+textarea { resize: vertical; line-height: 1.4; }
+.pills { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 8px 0 10px; }
+.pill { display: flex; flex-direction: column; gap: 1px; padding: 6px 10px; background: var(--sf); border: 1px solid var(--bd); border-radius: 8px; box-shadow: var(--shadow); }
+.pill span { font-size: 10.5px; color: var(--mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.1; }
+.pill strong { font-size: 17px; letter-spacing: -.03em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.pill.k { background: var(--accent); color: var(--accent-text); border-color: color-mix(in srgb, var(--accent-text) 25%, var(--bd)); }
+.pill.k span { color: inherit; }
+.workspace-header { border-bottom: 1px solid var(--bd); margin-bottom: 10px; }
+.seg { display: flex; gap: 16px; }
+.seg button { min-height: 34px; padding: 4px 4px; color: var(--mu); border-bottom: 2px solid transparent; font-weight: 650; font-size: 13px; }
+.seg .on { color: var(--accent-text); border-color: currentColor; }
+.seg i, .cnt { font-style: normal; background: var(--alt); border: 1px solid var(--bd); border-radius: 20px; padding: 0 6px; font-size: 10.5px; color: var(--mu); white-space: nowrap; }
+.seg i { margin-left: 2px; }
+.grid { display: grid; align-items: start; gap: 14px; }
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: minmax(0, 1.95fr) minmax(330px, 1fr); }
+  #v-out { position: sticky; top: 62px; }
+  .mob { display: none; }
+}
+.tools { display: grid; gap: 7px; margin-bottom: 10px; }
+.board-head .mu { font-size: 11.5px; }
+.search { display: flex; align-items: center; flex: 1; min-width: 0; gap: 6px; padding: 0 8px; background: var(--sf); border: 1px solid var(--bd); border-radius: 7px; color: var(--mu); }
+.search:focus-within { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.search span { font-size: 17px; line-height: 1; }
+.search input { border: 0; outline: none; padding-inline: 0; min-height: 30px; }
+kbd { font: 11px ui-monospace, monospace; padding: 1px 5px; background: var(--alt); border: 1px solid var(--bd); border-radius: 4px; }
+.fl, .sp { display: flex; flex-wrap: wrap; gap: 4px; }
+.fp { padding: 2px 8px; min-height: 26px; border-radius: 6px; font-size: 11px; font-weight: 600; background: var(--sf); border: 1px solid var(--bd); }
+.fp.on, .ch2.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent-text); }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.card, .wc { background: var(--sf); border: 1px solid var(--bd); border-radius: 10px; box-shadow: var(--shadow); min-width: 0; }
+.ch { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; padding: 6px 10px; border-bottom: 1px solid var(--bd); }
+.ct { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; font-weight: 700; font-size: 13.5px; }
+.cn { overflow-wrap: anywhere; }
+.cnt.on { background: var(--mint); color: var(--mint-ink); border-color: transparent; }
+.cg { display: grid; gap: 8px; padding: 8px; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 5px; color: var(--accent-text); background: var(--accent); }
+.pc { border: 1px solid var(--bd); border-radius: 8px; padding: 8px 10px; overflow-wrap: anywhere; border-left: 3px solid var(--cat-c, var(--pr)); background: var(--sf); transition: border-color .15s; }
+.pc:hover { border-color: color-mix(in srgb, var(--accent-text) 35%, var(--bd)); border-left-color: var(--cat-c, var(--pr)); }
+.pc.cat-primary { --cat-c: #5346aa; }
+.pc.cat-peri { --cat-c: #2e86de; }
+.pc.cat-discharge { --cat-c: #26956b; }
+.pc.cat-pending { --cat-c: #d68910; }
+.pc.cat-aor { --cat-c: #c0392b; }
+.pm { cursor: pointer; }
+.pm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 5px; }
+.nm { font-weight: 700; font-size: 13.5px; }
+.age-b { font-size: 11px; font-weight: 650; padding: 1px 6px; border-radius: 5px; background: var(--alt); border: 1px solid var(--bd); color: var(--mu); }
+.mu { color: var(--mu); font-size: 11.5px; }
+.dx-line { font-size: 12.5px; margin-bottom: 4px; }
+.dx-line b, .pt-line b, .pl-wrap b { font-size: 11px; text-transform: uppercase; letter-spacing: .02em; color: var(--mu); margin-right: 4px; }
+.pt-line { font-size: 12px; color: var(--accent-text); background: var(--accent); padding: 3px 7px; border-radius: 5px; margin-bottom: 4px; display: inline-block; }
+.pl-wrap { font-size: 12px; color: var(--tx); background: var(--alt); border-radius: 6px; padding: 5px 8px; }
+.pl-list { margin: 2px 0 0; padding-left: 14px; }
+.pl-list li { margin: 1px 0; }
+.pa { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--bd); }
+.pa-l, .pa-r { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.ab { padding: 2px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 650; background: var(--alt); border: 1px solid var(--bd); min-height: 23px; }
+.ab:hover, .fp:hover { box-shadow: inset 0 0 0 100px #77739219; }
+.ab.x { color: var(--danger); border-color: transparent; }
+.wh { display: flex; align-items: center; gap: 8px; padding: 10px 12px; }
+.wh p { color: var(--mu); font-size: 11px; margin-top: 1px; }
+.output-mark { background: var(--mint); color: var(--mint-ink); }
+.output-mark::before { content: ""; width: 14px; height: 10px; border: 1.5px solid currentColor; border-radius: 4px 4px 4px 1px; background: radial-gradient(circle, currentColor 1px, transparent 1.5px) center / 4px 4px repeat-x; }
+.live-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #2ea275; margin-right: 3px; }
+.wb { margin: 0 10px; padding: 8px; background: var(--paper); border-radius: 9px; max-height: calc(100vh - 220px); overflow: auto; }
+.wo { margin: 0; background: var(--sf); border: 1px solid var(--bd); color: var(--tx); border-radius: 3px 8px 8px; padding: 8px 10px; font: 11.5px/1.4 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wo strong { color: var(--mint-ink); }
+.output-actions { display: flex; padding: 10px; gap: 6px; flex-wrap: wrap; }
+.output-actions .btn { flex: 1; }
+.mb { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 12px; background: #1715289c; }
+.md { display: flex; flex-direction: column; width: 100%; max-width: 540px; max-height: 90dvh; overflow: hidden; border-radius: 14px; border: 1px solid var(--bd); background: var(--sf); box-shadow: 0 16px 55px #15132645; }
+.md > form, .md > .mi { min-height: 0; display: flex; flex-direction: column; }
+.mh, .mf { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: var(--alt); }
+.mh { border-bottom: 1px solid var(--bd); font-weight: 700; font-size: 14.5px; }
+.mf { border-top: 1px solid var(--bd); justify-content: flex-end; }
+.mbody { padding: 12px 14px; min-height: 0; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 10px; }
+.mbody > *, .mbody textarea { flex-shrink: 0; }
+.f > label { margin-bottom: 4px; }
+.three { display: grid; grid-template-columns: 76px 1fr 90px; gap: 8px; }
+.ch2 { min-height: 30px; padding: 4px 9px; border: 1px solid var(--bd); border-radius: 7px; font-size: 11.5px; font-weight: 600; background: var(--sf); }
+.fb { max-height: 35vh; overflow: auto; display: grid; gap: 5px; padding: 9px; border-radius: 8px; background: var(--mint); color: var(--mint-ink); font-size: 11.5px; }
+.wn { background: #fff1d5; color: #703e11; border-radius: 8px; padding: 8px; }
+footer { display: flex; justify-content: space-between; gap: 8px; padding: 10px 0 max(14px, env(safe-area-inset-bottom)); color: var(--mu); font-size: 11.5px; border-top: 1px solid var(--bd); }
+.toast { position: fixed; z-index: 120; bottom: max(16px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; width: max-content; max-width: 92vw; padding: 8px 12px; border-radius: 10px; background: #24213a; color: white; font-size: 12.5px; box-shadow: 0 8px 30px #18142648; }
+.toast button { background: #ffffff29; border-radius: 7px; padding: 4px 8px; color: #fff; font-weight: 600; }
+@media (max-width: 740px) {
+  .w { width: calc(100% - 20px); }
+  .overview { padding: 10px 12px; }
+  .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 570px) {
+  input, select, textarea { font-size: 16px; }
+  .hi, .intro, .board-search { flex-wrap: wrap; }
+  .acts { width: 100%; gap: 4px; }
+  .acts .btn { min-height: 36px; padding-inline: 8px; font-size: 12px; }
+  .acts .icon { width: 34px; font-size: 16px; }
+  .meta { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .meta .btn { justify-self: start; }
+  main { padding-top: 10px; }
+  .pills { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .pill { padding: 5px 7px; }
+  .pill strong { font-size: 15px; }
+  .search { flex-basis: 100%; }
+  .search kbd { display: none; }
+  .board-search .btn.sm, .ch .btn.sm, .fp { min-height: 34px; }
+  .ab { min-height: 28px; padding: 3px 8px; font-size: 11px; }
+  .three { grid-template-columns: 72px 1fr; }
+  .three .f:last-child { grid-column: span 2; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="w hi">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">✚</span>
+      <div><b>Welldone Admission</b><small>Orthopedic on-call admission list</small></div>
+    </div>
+    <div class="acts">
+      <button class="btn quiet" id="b-undo" disabled>↶ <span>Undo</span></button>
+      <button class="btn quiet icon" id="b-theme" title="Theme" aria-label="Switch color theme">◐</button>
+      <button class="btn g" id="b-imp">Import list</button>
+      <button class="btn pr" id="b-new">＋ New referral</button>
+    </div>
+  </div>
+</header>
+
+<main class="w">
+  <section class="overview" aria-labelledby="page-title">
+    <div class="intro">
+      <h1 id="page-title">On-call admission list</h1>
+      <button class="btn sm g" id="b-reset">New on-call</button>
+    </div>
+    <div class="meta">
+      <label for="m-spec-sel">On-call specialist
+        <select id="m-spec-sel"></select>
+      </label>
+      <label for="m-team">Team color
+        <select id="m-team"></select>
+      </label>
+      <label for="m-date">Date
+        <input id="m-date" autocomplete="off" placeholder="8/12/26">
+      </label>
+      <button class="btn sm g" id="b-today">Today</button>
+      <label for="m-spec-custom" id="m-custom-wrap" class="hidden" style="grid-column: 1 / -1">Custom specialist name
+        <input id="m-spec-custom" autocomplete="off" placeholder="e.g. Mr Ahmad">
+      </label>
+    </div>
+  </section>
+
+  <section class="pills" id="sum" aria-label="Admission totals"></section>
+
+  <div class="workspace-header mob">
+    <nav class="seg" aria-label="Admission list views">
+      <button class="on" data-a="tab" data-v="board">Referrals <i id="tbadge">0</i></button>
+      <button data-a="tab" data-v="out">WhatsApp</button>
+    </nav>
+  </div>
+
+  <div class="grid">
+    <section id="left" aria-label="Admission workspace">
+      <div class="tools" id="tools">
+        <div class="board-head">
+          <div class="row"><h2>Referrals</h2><span class="mu" id="board-count"></span></div>
+        </div>
+        <div class="board-search">
+          <label class="search">
+            <span aria-hidden="true">⌕</span>
+            <input id="q" type="search" placeholder="Search #, name, age, dx or plan" aria-label="Search referrals">
+            <kbd>/</kbd>
+          </label>
+          <div class="row">
+            <button class="btn quiet sm" id="b-exp">Expand all</button>
+            <button class="btn quiet sm" id="b-col">Collapse all</button>
+          </div>
+        </div>
+        <div class="fl" id="flt" role="group" aria-label="Filter referrals by category"></div>
+      </div>
+      <div id="v-board" class="stack"></div>
+    </section>
+
+    <aside id="v-out" aria-labelledby="output-title">
+      <div class="wc">
+        <div class="wh">
+          <div class="output-mark" aria-hidden="true"></div>
+          <div>
+            <h2 id="output-title">WhatsApp admission list</h2>
+            <p><span class="live-dot"></span> Live preview <span aria-hidden="true">·</span> <span id="badge"></span></p>
+          </div>
+        </div>
+        <div class="wb" tabindex="0" aria-label="WhatsApp message preview"><pre class="wo" id="out"></pre></div>
+        <div class="output-actions">
+          <button class="btn g" id="b-copy">Copy message</button>
+          <button class="btn pr" id="b-send">Open WhatsApp</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="w">
+  <span>Welldone Admission</span>
+  <span>By Wildanismeee</span>
+</footer>
+
+<!-- Add / Edit Referral Modal -->
+<div id="pm" class="mb hidden" role="dialog" aria-modal="true" aria-labelledby="p-title">
+  <div class="md">
+    <div class="mh">
+      <span id="p-title">New referral</span>
+      <button class="btn sm g" data-a="close" aria-label="Close dialog">✕</button>
+    </div>
+    <form id="p-form">
+      <div class="mbody">
+        <div class="three">
+          <div class="f">
+            <label for="p-num">Ref #</label>
+            <input id="p-num" type="number" min="1" required style="font-weight:700">
+          </div>
+          <div class="f">
+            <label for="p-name">Patient name</label>
+            <input id="p-name" required placeholder="e.g. Norfaliza" autocomplete="off">
+          </div>
+          <div class="f">
+            <label for="p-age">Age</label>
+            <input id="p-age" required placeholder="e.g. 45, 8m" autocomplete="off">
+          </div>
+        </div>
+        <div class="f">
+          <label>Category / Disposition</label>
+          <div class="sp" id="p-cats"></div>
+        </div>
+        <div class="f">
+          <label for="p-dx">Diagnosis (dx)</label>
+          <textarea id="p-dx" rows="2" required placeholder="e.g. Closed # distal end left radius"></textarea>
+        </div>
+        <div class="f">
+          <label for="p-ptnote">Primary team note (optional — e.g. for Peri cases)</label>
+          <input id="p-ptnote" placeholder="e.g. Primary (medical) : CAP with T2RF" autocomplete="off">
+        </div>
+        <div class="f">
+          <label for="p-plan">Plan (one item per line)</label>
+          <textarea id="p-plan" rows="4" required placeholder="allow d&#10;tca 2/52 paeds trauma"></textarea>
+        </div>
+      </div>
+      <div class="mf">
+        <button type="button" class="btn g" data-a="close">Cancel</button>
+        <button class="btn pr">Save referral</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Import WhatsApp Modal -->
+<div id="im" class="mb hidden" role="dialog" aria-modal="true" aria-labelledby="i-title">
+  <div class="md" style="max-width:600px">
+    <div class="mh">
+      <span id="i-title">Import WhatsApp admission list</span>
+      <button class="btn sm g" data-a="close" aria-label="Close dialog">✕</button>
+    </div>
+    <div class="mi">
+      <div class="mbody">
+        <div class="row">
+          <button class="btn sm in" id="i-paste">📋 Paste clipboard</button>
+          <button class="btn sm g" id="i-sample">Load sample</button>
+          <button class="btn sm g" id="i-clear" style="margin-left:auto">Clear</button>
+        </div>
+        <textarea id="i-text" aria-label="WhatsApp admission list text" rows="11" placeholder="Paste a WhatsApp admission list here…" style="font:12px ui-monospace,Menlo,monospace"></textarea>
+        <div id="i-fb" class="fb hidden"></div>
+      </div>
+      <div class="mf">
+        <button class="btn g" data-a="close">Cancel</button>
+        <button class="btn in" id="i-go" disabled>Replace list</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div id="cf" class="mb hidden" role="dialog" aria-modal="true" aria-labelledby="cf-t">
+  <div class="md" style="max-width:400px">
+    <div class="mh"><span id="cf-t">Confirm</span></div>
+    <div class="mbody"><p id="cf-m" class="mu" style="font-size:13px;white-space:pre-line"></p></div>
+    <div class="mf">
+      <button type="button" class="btn g" data-a="close">Cancel</button>
+      <button type="button" class="btn ro" id="cf-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast hidden">
+  <span id="ticon">✅</span>
+  <span id="ttext" role="status"></span>
+  <button id="tundo" class="hidden">Undo</button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'welldone_admission_v1';
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Teams & Specialists (matching Welldone color system)
+  var TEAMS = {
+    red:    { n: 'Paeds',  e: '🔴', s: ['Ms Azua', 'Mr Anas', 'Mr Farhan'] },
+    purple: { n: 'Onco',   e: '🟣', s: ['Mr Afif', 'Ms Nadiah', 'Mr Su'] },
+    blue:   { n: 'Sports', e: '🔵', s: ['Mr Darul', 'Mr Tan'] },
+    yellow: { n: 'Spine',  e: '🟡', s: ['Ms Bong', 'Mr Faizal', 'Mr Fauzan', 'Mr Mara'] },
+    grey:   { n: 'ATLR',   e: '⚪', s: ['Prof Nazri'] },
+    green:  { n: 'Arthro', e: '🟢', s: ['Mr Nawawi', 'Mr Aizat', 'Mr Taufiq'] }
+  };
+  var TEAM_ORD = ['red', 'purple', 'blue', 'yellow', 'grey', 'green'];
+
+  // Categories in exact display & WhatsApp output order
+  var CATS = [
+    { k: 'primary',   n: 'Primary',       wa: 'Primary',       short: 'Primary' },
+    { k: 'peri',      n: 'Peri',          wa: 'Peri',          short: 'Peri' },
+    { k: 'discharge', n: 'Discharge',     wa: 'Discharge',     short: 'DC' },
+    { k: 'pending',   n: 'PENDING ED',    wa: 'PENDING ED',    short: 'Pending' },
+    { k: 'aor',       n: 'AOR discharge', wa: 'AOR discharge', short: 'AOR' }
+  ];
+  var CAT_MAP = {};
+  CATS.forEach(function (c) { CAT_MAP[c.k] = c; });
+
+  // Specialist -> Team lookup
+  var SPEC_TO_TEAM = {};
+  TEAM_ORD.forEach(function (tk) {
+    TEAMS[tk].s.forEach(function (sp) {
+      SPEC_TO_TEAM[sp.toLowerCase()] = tk;
+      SPEC_TO_TEAM[sp.replace(/^\w+\s+/, '').toLowerCase()] = tk;
+    });
+  });
+
+  var SAMPLE_LIST = [
+    '🔴Admission list Mr Farhan *8/12/26* 🔴',
+    'Total referral: 6',
+    'Primary: 2',
+    'Peri: 1',
+    'Discharge: 1',
+    'AOR discharge: 1',
+    'Pending ED: 1',
+    '',
+    '*Primary*',
+    '1. 🔟 Norfaliza (54yo)',
+    'dx: Infected dfu of right big toe',
+    'plan/',
+    '- admit ward',
+    '- for wd ray amputation of right big toe',
+    '',
+    '2. 1️⃣1️⃣ Hamizie (48yo)',
+    'dx: infected wound over R posterolateral leg with u/l necrotising myositis',
+    'plan/',
+    '- admit',
+    '- for wd r leg',
+    '',
+    '*Peri*',
+    '1️⃣3️⃣ Omar bin Mamat (68yo)',
+    'dx: Closed # left NOF',
+    'Primary (medical) : CAP with T2RF',
+    'plan/',
+    '- Ortho rv as peri',
+    '',
+    '*Discharge*',
+    '4️⃣ Atif (11yo)',
+    'dx: closed bennett # left first mcb',
+    'plan/',
+    '- allow d',
+    '- tca 1/52 paeds trauma (14/12/26)',
+    '',
+    '*PENDING ED*',
+    '2️⃣0️⃣ Unknown (Hassan) (60yo)',
+    'dx: closed fracture rt scapula ideberg classification type 5C',
+    'plan/',
+    '- ortho as peri',
+    '- awaiting input after d/w sp during MPO',
+    '',
+    '*AOR discharge*',
+    '6️⃣ Patmawati (59yo)',
+    'dx: closed # right distal radius',
+    'plan/',
+    '- AOR discharge at own risk'
+  ].join('\n');
+
+  function uid() {
+    return 'ref_' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36);
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function todayStr() {
+    var d = new Date();
+    return d.getDate() + '/' + (d.getMonth() + 1) + '/' + String(d.getFullYear()).slice(-2);
+  }
+
+  // Convert integer to keycap emojis (10 -> 🔟, 11 -> 1️⃣1️⃣, etc.)
+  function toKeycap(n) {
+    var num = parseInt(n, 10);
+    if (isNaN(num) || num < 0) return String(n || '');
+    if (num === 10) return '🔟';
+    var digits = ['0️⃣', '1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣'];
+    return String(num).split('').map(function (ch) {
+      return digits[parseInt(ch, 10)] || ch;
+    }).join('');
+  }
+
+  // Format age cleanly: "45" -> "45yo", "8m" -> "8m", "45yo" -> "45yo"
+  function formatAge(age) {
+    var s = String(age || '').trim();
+    if (!s) return '';
+    if (/^\d+$/.test(s)) return s + 'yo';
+    return s;
+  }
+
+  function normalizeItem(it) {
+    if (!it || typeof it !== 'object') return null;
+    return {
+      id: it.id || uid(),
+      num: Math.max(1, parseInt(it.num, 10) || 1),
+      name: String(it.name || 'Unknown').trim(),
+      age: String(it.age || '').trim(),
+      category: CAT_MAP[it.category] ? it.category : 'primary',
+      primaryTeamNote: String(it.primaryTeamNote || '').trim(),
+      dx: String(it.dx || '').trim(),
+      plan: String(it.plan || '').trim()
+    };
+  }
+
+  function blankState() {
+    return {
+      meta: {
+        specialist: 'Mr Farhan',
+        team: 'red',
+        date: todayStr()
+      },
+      items: []
+    };
+  }
+
+  function validateState(o) {
+    if (!o || !o.meta || !Array.isArray(o.items)) return null;
+    return {
+      meta: {
+        specialist: String(o.meta.specialist || 'Mr Farhan'),
+        team: TEAMS[o.meta.team] ? o.meta.team : 'red',
+        date: String(o.meta.date || todayStr())
+      },
+      items: o.items.map(normalizeItem).filter(Boolean)
+    };
+  }
+
+  var S = null;
+  try { S = validateState(JSON.parse(localStorage.getItem(KEY))); } catch (e) { S = null; }
+  if (!S) S = blankState();
+
+  var tab = 'board';
+  var flt = 'all';
+  var q = '';
+  var col = {};
+  var undo = [];
+  var snap = JSON.stringify(S);
+  var lastAt = 0;
+  var raf = 0;
+  var sv = 0;
+  var tt = 0;
+  var M = { id: '', cat: 'primary' };
+  var cfFn = null;
+
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  }
+
+  function save() {
+    var s = JSON.stringify(S);
+    var ae = document.activeElement;
+    if (!(ae && /^m-/.test(ae.id || '')) && s !== snap) {
+      undo.push(snap);
+      if (undo.length > 30) undo.shift();
+      lastAt = Date.now();
+    }
+    snap = s;
+    clearTimeout(sv);
+    sv = setTimeout(persist, 250);
+    if (!raf) {
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        render();
+      });
+    }
+  }
+
+  function toast(msg, icon) {
+    $('ttext').textContent = msg;
+    $('ticon').textContent = icon || '✅';
+    $('tundo').classList.toggle('hidden', !(undo.length && Date.now() - lastAt < 1500));
+    $('toast').classList.remove('hidden');
+    clearTimeout(tt);
+    tt = setTimeout(function () { $('toast').classList.add('hidden'); }, 4000);
+  }
+
+  function doUndo() {
+    if (!undo.length) return toast('Nothing to undo', 'ℹ️');
+    try {
+      var prev = validateState(JSON.parse(undo.pop()));
+      if (!prev) return;
+      S = prev;
+      snap = JSON.stringify(S);
+      lastAt = 0;
+      persist();
+      render();
+      toast('Undone', '↩');
+    } catch (e) {
+      toast('Could not undo', '⚠️');
+    }
+  }
+
+  // Populate static team & specialist dropdowns
+  function initSelectors() {
+    var specHtml = '';
+    TEAM_ORD.forEach(function (tk) {
+      var t = TEAMS[tk];
+      specHtml += '<optgroup label="' + t.e + ' ' + t.n + '">';
+      t.s.forEach(function (sp) {
+        specHtml += '<option value="' + esc(sp) + '">' + t.e + ' ' + esc(sp) + '</option>';
+      });
+      specHtml += '</optgroup>';
+    });
+    specHtml += '<option value="__custom__">✏️ Custom specialist…</option>';
+    $('m-spec-sel').innerHTML = specHtml;
+
+    $('m-team').innerHTML = TEAM_ORD.map(function (tk) {
+      var t = TEAMS[tk];
+      return '<option value="' + tk + '">' + t.e + ' ' + t.n + '</option>';
+    }).join('');
+  }
+
+  function syncMetaUI() {
+    var sp = S.meta.specialist || '';
+    var isKnown = false;
+    TEAM_ORD.forEach(function (tk) {
+      if (TEAMS[tk].s.indexOf(sp) !== -1) isKnown = true;
+    });
+    var sel = $('m-spec-sel');
+    if (document.activeElement !== sel) {
+      sel.value = isKnown ? sp : '__custom__';
+    }
+    $('m-custom-wrap').classList.toggle('hidden', isKnown);
+    var cInp = $('m-spec-custom');
+    if (!isKnown && document.activeElement !== cInp) {
+      cInp.value = sp;
+    }
+    var tSel = $('m-team');
+    if (document.activeElement !== tSel) {
+      tSel.value = S.meta.team;
+    }
+    var dInp = $('m-date');
+    if (document.activeElement !== dInp) {
+      dInp.value = S.meta.date;
+    }
+  }
+
+  function getCounts() {
+    var c = { total: S.items.length, primary: 0, peri: 0, discharge: 0, aor: 0, pending: 0 };
+    S.items.forEach(function (it) {
+      if (c[it.category] !== undefined) c[it.category]++;
+    });
+    return c;
+  }
+
+  function formatPlanLines(planText) {
+    return String(planText || '').split(/\r?\n/).map(function (ln) {
+      return ln.replace(/\u2060/g, '').trim();
+    }).filter(Boolean).map(function (ln) {
+      if (/^([-•*]|\d+[.)])\s*/.test(ln)) return ln;
+      return '- ' + ln;
+    });
+  }
+
+  function compileWhatsApp() {
+    var c = getCounts();
+    var teamObj = TEAMS[S.meta.team] || TEAMS.red;
+    var em = teamObj.e;
+    var spName = S.meta.specialist || 'Specialist';
+    var dt = S.meta.date || todayStr();
+
+    var L = [];
+    L.push(em + 'Admission list ' + spName + ' *' + dt + '* ' + em);
+    L.push('Total referral: ' + c.total);
+    L.push('Primary: ' + c.primary);
+    L.push('Peri: ' + c.peri);
+    L.push('Discharge: ' + c.discharge);
+    L.push('AOR discharge: ' + c.aor);
+    L.push('Pending ED: ' + c.pending);
+    L.push('');
+
+    CATS.forEach(function (cat) {
+      var list = S.items.filter(function (it) { return it.category === cat.k; }).sort(function (a, b) {
+        return a.num - b.num;
+      });
+      L.push('*' + cat.wa + '*');
+      if (!list.length) {
+        L.push('-');
+        L.push('');
+        return;
+      }
+      list.forEach(function (it, idx) {
+        var prefix = cat.k === 'primary' ? (idx + 1) + '. ' : '';
+        var ageTxt = formatAge(it.age);
+        L.push(prefix + toKeycap(it.num) + ' ' + it.name + (ageTxt ? ' (' + ageTxt + ')' : ''));
+        if (it.dx) L.push('dx: ' + it.dx);
+        if (it.primaryTeamNote) L.push(it.primaryTeamNote);
+        var pLines = formatPlanLines(it.plan);
+        if (pLines.length) {
+          L.push('plan/');
+          pLines.forEach(function (pl) { L.push(pl); });
+        }
+        L.push('');
+      });
+    });
+
+    return L.join('\n').trim();
+  }
+
+  function render() {
+    try {
+      syncMetaUI();
+      var c = getCounts();
+      var teamObj = TEAMS[S.meta.team] || TEAMS.red;
+      $('badge').textContent = teamObj.e + ' ' + (S.meta.specialist || 'On-call');
+      $('tbadge').textContent = c.total;
+
+      var pills = [
+        ['Total referral', c.total, 'k'],
+        ['Primary', c.primary, ''],
+        ['Peri', c.peri, ''],
+        ['Discharge', c.discharge, ''],
+        ['AOR discharge', c.aor, ''],
+        ['Pending ED', c.pending, '']
+      ];
+      $('sum').innerHTML = pills.map(function (x) {
+        return '<div class="pill ' + x[2] + '"><span>' + x[0] + '</span><strong>' + x[1] + '</strong></div>';
+      }).join('');
+
+      $('board-count').textContent = c.total + ' referral' + (c.total === 1 ? '' : 's') + ' listed';
+
+      var fltHtml = '<button class="fp ' + (flt === 'all' ? 'on' : '') + '" data-a="flt" data-v="all">All (' + c.total + ')</button>';
+      CATS.forEach(function (cat) {
+        fltHtml += '<button class="fp ' + (flt === cat.k ? 'on' : '') + '" data-a="flt" data-v="' + cat.k + '">' + cat.n + ' (' + c[cat.k] + ')</button>';
+      });
+      $('flt').innerHTML = fltHtml;
+
+      renderBoard();
+
+      var outText = compileWhatsApp();
+      $('out').innerHTML = outText.split('\n').map(function (ln) {
+        if (/^\*[^*]+\*$/.test(ln) || ln.indexOf('Admission list') !== -1) {
+          return '<strong>' + esc(ln) + '</strong>';
+        }
+        return esc(ln);
+      }).join('\n');
+
+      $('b-undo').disabled = !undo.length;
+      view();
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  function renderBoard() {
+    var html = [];
+    CATS.forEach(function (cat) {
+      if (flt !== 'all' && flt !== cat.k) return;
+
+      var list = S.items.filter(function (it) {
+        if (it.category !== cat.k) return false;
+        if (!q) return true;
+        var hay = [it.num, it.name, it.age, it.dx, it.primaryTeamNote, it.plan].join(' ').toLowerCase();
+        return hay.indexOf(q) !== -1;
+      }).sort(function (a, b) { return a.num - b.num; });
+
+      if (q && !list.length) return;
+
+      var isCol = !!col[cat.k];
+      var body = list.map(function (it) {
+        var ageTxt = formatAge(it.age);
+        var pLines = formatPlanLines(it.plan);
+        var switchBtns = CATS.filter(function (other) { return other.k !== cat.k; }).map(function (other) {
+          return '<button class="ab" data-a="move" data-i="' + esc(it.id) + '" data-v="' + other.k + '" title="Move to ' + other.n + '">→ ' + other.short + '</button>';
+        }).join('');
+
+        return '<div class="pc cat-' + cat.k + '">' +
+          '<div class="pm" data-a="edit" data-i="' + esc(it.id) + '" title="Click to edit">' +
+            '<div class="pm-head">' +
+              '<span class="tag">' + toKeycap(it.num) + '</span>' +
+              '<span class="nm">' + esc(it.name) + '</span>' +
+              (ageTxt ? '<span class="age-b">' + esc(ageTxt) + '</span>' : '') +
+            '</div>' +
+            '<div class="dx-line"><b>dx:</b>' + esc(it.dx || '—') + '</div>' +
+            (it.primaryTeamNote ? '<div class="pt-line">' + esc(it.primaryTeamNote) + '</div>' : '') +
+            (pLines.length ? '<div class="pl-wrap"><b>plan/</b><ul class="pl-list">' + pLines.map(function (pl) {
+              return '<li>' + esc(pl.replace(/^[-•*]\s*/, '')) + '</li>';
+            }).join('') + '</ul></div>' : '') +
+          '</div>' +
+          '<div class="pa">' +
+            '<div class="pa-l">' + switchBtns + '</div>' +
+            '<div class="pa-r">' +
+              '<button class="ab x" data-a="del" data-i="' + esc(it.id) + '" title="Delete referral">✕</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      html.push(
+        '<div class="card">' +
+          '<div class="ch">' +
+            '<div class="ct">' +
+              '<button class="btn sm g" data-a="tog" data-v="' + cat.k + '" aria-label="' + (isCol ? 'Expand' : 'Collapse') + ' ' + cat.n + '" aria-expanded="' + (!isCol) + '">' + (isCol ? '▸' : '▾') + '</button>' +
+              '<span class="cn">' + esc(cat.n) + '</span>' +
+              '<span class="cnt ' + (list.length ? 'on' : '') + '">' + list.length + '</span>' +
+            '</div>' +
+            '<button class="btn sm g" data-a="add" data-v="' + cat.k + '">＋ Add</button>' +
+          '</div>' +
+          '<div class="cg ' + (isCol ? 'hidden' : '') + '">' +
+            (body || '<div class="mu" style="padding:4px 2px"><i>No referrals in ' + esc(cat.n) + '.</i></div>') +
+          '</div>' +
+        '</div>'
+      );
+    });
+
+    $('v-board').innerHTML = html.join('') || '<div class="card mu" style="padding:28px;text-align:center">No referrals match your search.</div>';
+  }
+
+  function view() {
+    var desktop = window.innerWidth >= 1024;
+    var activeTab = desktop ? 'board' : tab;
+    document.querySelectorAll('.seg button').forEach(function (b) {
+      var active = b.dataset.v === activeTab;
+      b.classList.toggle('on', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    $('left').classList.toggle('hidden', !desktop && tab === 'out');
+    $('v-out').classList.toggle('hidden', !desktop && tab !== 'out');
+  }
+
+  // Accessible Dialog Management
+  var dialogTriggers = new Map();
+
+  function activeDialog() {
+    var openOnes = document.querySelectorAll('.mb:not(.hidden)');
+    return openOnes.length ? openOnes[openOnes.length - 1] : null;
+  }
+
+  function focusable(dialog) {
+    return Array.prototype.slice.call(dialog.querySelectorAll('button:not(:disabled), input, select, textarea')).filter(function (el) {
+      return el.getClientRects().length > 0;
+    });
+  }
+
+  function openModal(id) {
+    var dialog = $(id);
+    dialogTriggers.set(id, document.activeElement);
+    dialog.classList.remove('hidden');
+    var items = focusable(dialog);
+    if (items[0]) items[0].focus();
+  }
+
+  function shutModal(id) {
+    $(id).classList.add('hidden');
+    var trigger = dialogTriggers.get(id);
+    dialogTriggers.delete(id);
+    if (trigger && typeof trigger.focus === 'function') trigger.focus();
+  }
+
+  function ask(title, msg, fn) {
+    $('cf-t').textContent = title;
+    $('cf-m').textContent = msg;
+    cfFn = fn;
+    openModal('cf');
+  }
+
+  function nextRefNum() {
+    var mx = 0;
+    S.items.forEach(function (it) { if (it.num > mx) mx = it.num; });
+    return mx + 1;
+  }
+
+  function renderCatButtons() {
+    $('p-cats').innerHTML = CATS.map(function (c) {
+      return '<button type="button" class="ch2 ' + (M.cat === c.k ? 'on' : '') + '" data-a="mcat" data-v="' + c.k + '">' + c.n + '</button>';
+    }).join('');
+  }
+
+  function openReferralModal(opts) {
+    var it = opts && opts.id ? S.items.find(function (x) { return x.id === opts.id; }) : null;
+    M = {
+      id: it ? it.id : '',
+      cat: it ? it.category : ((opts && opts.cat) || 'primary')
+    };
+    $('p-title').textContent = it ? ('Edit #' + it.num + ' ' + it.name) : 'New referral';
+    $('p-num').value = it ? it.num : nextRefNum();
+    $('p-name').value = it ? it.name : '';
+    $('p-age').value = it ? it.age : '';
+    $('p-dx').value = it ? it.dx : '';
+    $('p-ptnote').value = it ? it.primaryTeamNote : '';
+    $('p-plan').value = it ? it.plan : '';
+    renderCatButtons();
+    openModal('pm');
+    setTimeout(function () { $('p-name').focus(); }, 40);
+  }
+
+  // =========================================================================
+  // WHATSAPP ADMISSION LIST IMPORTER
+  // =========================================================================
+  var KEYCAP_TO_DIGIT = {
+    '0️⃣': '0', '1️⃣': '1', '2️⃣': '2', '3️⃣': '3', '4️⃣': '4',
+    '5️⃣': '5', '6️⃣': '6', '7️⃣': '7', '8️⃣': '8', '9️⃣': '9',
+    '🔟': '10'
+  };
+
+  function decodeKeycaps(str) {
+    var s = String(str || '').replace(/\uFE0F/g, '');
+    s = s.replace(/🔟/g, '10');
+    s = s.replace(/([0-9])\u20E3/g, '$1');
+    return s;
+  }
+
+  function detectTeamEmoji(line) {
+    for (var i = 0; i < TEAM_ORD.length; i++) {
+      var tk = TEAM_ORD[i];
+      if (line.indexOf(TEAMS[tk].e) !== -1) return tk;
+    }
+    return null;
+  }
+
+  function parseAdmissionList(text) {
+    var lines = String(text || '').replace(/\u2060/g, '').split(/\r?\n/);
+    var meta = {
+      specialist: S.meta.specialist,
+      team: S.meta.team,
+      date: S.meta.date
+    };
+    var items = [];
+    var curCat = null;
+    var curItem = null;
+    var inPlan = false;
+
+    function flush() {
+      if (curItem) {
+        curItem.dx = curItem.dx.trim();
+        curItem.plan = curItem.plan.trim();
+        curItem.primaryTeamNote = curItem.primaryTeamNote.trim();
+        items.push(curItem);
+        curItem = null;
+        inPlan = false;
+      }
+    }
+
+    var SEC_PATTERNS = [
+      [/^\*?primary\*?:?$/i, 'primary'],
+      [/^\*?peri\*?:?$/i, 'peri'],
+      [/^\*?discharge[ds]?\*?:?$/i, 'discharge'],
+      [/^\*?pending(?:\s*ed)?\*?:?$/i, 'pending'],
+      [/^\*?aor(?:\s*discharge)?\*?:?$/i, 'aor']
+    ];
+
+    for (var i = 0; i < lines.length; i++) {
+      var raw = lines[i].trim();
+      if (!raw) continue;
+
+      // Header line: "🔴Admission list Mr Farhan *8/12/26* 🔴"
+      if (/admission\s*list/i.test(raw)) {
+        var emTeam = detectTeamEmoji(raw);
+        if (emTeam) meta.team = emTeam;
+        var dm = raw.match(/\*?\s*(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})\s*\*?/);
+        if (dm) meta.date = dm[1];
+        var spClean = raw
+          .replace(/[🔴🟣🔵🟡⚪🟢⚪️]/g, '')
+          .replace(/admission\s*list/i, '')
+          .replace(/\*?\s*\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\s*\*?/, '')
+          .replace(/\*/g, '')
+          .trim();
+        if (spClean) {
+          meta.specialist = spClean;
+          if (!emTeam && SPEC_TO_TEAM[spClean.toLowerCase()]) {
+            meta.team = SPEC_TO_TEAM[spClean.toLowerCase()];
+          }
+        }
+        continue;
+      }
+
+      // Skip summary lines at top
+      if (!curCat && /^(total\s*referral|primary|peri|discharge|aor\s*discharge|pending\s*ed)\s*:/i.test(raw)) {
+        continue;
+      }
+
+      // Section headers
+      var stripped = raw.replace(/^[*_~\s]+|[*_~\s]+$/g, '');
+      var hitSec = null;
+      for (var si = 0; si < SEC_PATTERNS.length; si++) {
+        if (SEC_PATTERNS[si][0].test(stripped)) {
+          hitSec = SEC_PATTERNS[si][1];
+          break;
+        }
+      }
+      if (hitSec) {
+        flush();
+        curCat = hitSec;
+        continue;
+      }
+
+      if (!curCat) continue;
+      if (raw === '-') continue;
+
+      // Detect start of a new patient block (keycap number, or "1. 🔟 Name")
+      var hasKeycap = /([0-9]\uFE0F?\u20E3|🔟)/.test(raw);
+      var decoded = decodeKeycaps(raw);
+      var patientMatch = null;
+      if (hasKeycap) {
+        patientMatch = decoded.match(/^(?:\d+\.\s*)?(\d+)\s*(.+)$/);
+      } else if (!curItem && /^\d+[.)]\s+\S/.test(raw)) {
+        patientMatch = raw.match(/^(\d+)[.)]\s+(.+)$/);
+      }
+
+      if (patientMatch && !/^plan\b/i.test(raw) && !/^dx\b/i.test(raw) && !inPlan) {
+        flush();
+        var refNum = parseInt(patientMatch[1], 10);
+        var namePart = patientMatch[2].trim();
+        var age = '';
+        // Extract trailing age in parentheses, e.g. "Norfaliza (54yo)" or "Ayden (8m)"
+        var ageM = namePart.match(/\(\s*(\d+\s*(?:yo|y\/o|yrs?|years?|m|mo|mos?|months?|d|wks?)?)\s*\)\s*$/i);
+        if (ageM) {
+          age = ageM[1].replace(/\s+/g, '');
+          namePart = namePart.slice(0, ageM.index).trim();
+        }
+        curItem = {
+          id: uid(),
+          num: refNum,
+          name: namePart || 'Unknown',
+          age: age,
+          category: curCat,
+          primaryTeamNote: '',
+          dx: '',
+          plan: ''
+        };
+        inPlan = false;
+        continue;
+      }
+
+      if (!curItem) continue;
+
+      // Inside a patient block
+      if (/^plan\s*[\/:]?$/i.test(raw)) {
+        inPlan = true;
+        continue;
+      }
+      if (/^plan\s*[\/:]\s*(.+)$/i.test(raw)) {
+        inPlan = true;
+        var inlinePlan = raw.replace(/^plan\s*[\/:]\s*/i, '').trim();
+        if (inlinePlan) curItem.plan += (curItem.plan ? '\n' : '') + inlinePlan;
+        continue;
+      }
+      if (/^dx\b\s*[:.]?\s*/i.test(raw) && !inPlan) {
+        var dxTxt = raw.replace(/^dx\b\s*[:.]?\s*/i, '').trim();
+        curItem.dx += (curItem.dx ? ' ' : '') + dxTxt;
+        continue;
+      }
+      if (/^primary\s*\(/i.test(raw) && !inPlan) {
+        curItem.primaryTeamNote = raw;
+        continue;
+      }
+      if (/^([-•*]|\d+\))\s*/.test(raw)) {
+        inPlan = true;
+        curItem.plan += (curItem.plan ? '\n' : '') + raw;
+        continue;
+      }
+
+      // Fallback: if we already have dx or are in plan, append to plan; else append to dx
+      if (inPlan || curItem.dx) {
+        curItem.plan += (curItem.plan ? '\n' : '') + raw;
+      } else {
+        curItem.dx = raw;
+      }
+    }
+
+    flush();
+    return { meta: meta, items: items };
+  }
+
+  function previewImport() {
+    var fb = $('i-fb');
+    var txt = $('i-text').value.trim();
+    $('i-go').disabled = true;
+    if (!txt) {
+      fb.classList.add('hidden');
+      return;
+    }
+    try {
+      var r = parseAdmissionList(txt);
+      var teamObj = TEAMS[r.meta.team] || TEAMS.red;
+      var counts = { primary: 0, peri: 0, discharge: 0, pending: 0, aor: 0 };
+      r.items.forEach(function (it) { counts[it.category]++; });
+
+      fb.classList.remove('hidden');
+      if (!r.items.length) {
+        fb.innerHTML = '<div class="wn">⚠️ No referrals detected. Make sure section headers (*Primary*, *Peri*, *Discharge*, *PENDING ED*, *AOR discharge*) and numbered patients are included.</div>';
+        return;
+      }
+      $('i-go').disabled = false;
+      fb.innerHTML =
+        '<b>' + teamObj.e + ' ' + esc(r.meta.specialist) + ' · ' + esc(r.meta.date) + ' · ' + r.items.length + ' referral(s)</b>' +
+        '<div>Primary: ' + counts.primary + ' · Peri: ' + counts.peri + ' · Discharge: ' + counts.discharge + ' · Pending ED: ' + counts.pending + ' · AOR: ' + counts.aor + '</div>';
+    } catch (e) {
+      fb.classList.remove('hidden');
+      fb.innerHTML = '<div class="wn">⚠️ Could not parse text: ' + esc(e.message) + '</div>';
+    }
+  }
+
+  function copyMessage() {
+    var t = compileWhatsApp();
+    var ok = function () { toast('Copied WhatsApp admission list!'); };
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    if (copied) {
+      ok();
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(ok, function () {
+        toast('Copy failed — select text manually', '⚠️');
+      });
+    } else {
+      toast('Copy failed — select text manually', '⚠️');
+    }
+  }
+
+  function sendWhatsApp() {
+    window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(compileWhatsApp()), '_blank', 'noopener,noreferrer');
+    toast('Opening WhatsApp — pick your group', '✈️');
+  }
+
+  // Event bindings
+  function on(id, ev, fn) { $(id).addEventListener(ev, fn); }
+
+  on('m-spec-sel', 'change', function (e) {
+    var val = e.target.value;
+    if (val === '__custom__') {
+      $('m-custom-wrap').classList.remove('hidden');
+      $('m-spec-custom').value = '';
+      $('m-spec-custom').focus();
+      S.meta.specialist = '';
+    } else {
+      $('m-custom-wrap').classList.add('hidden');
+      S.meta.specialist = val;
+      if (SPEC_TO_TEAM[val.toLowerCase()]) {
+        S.meta.team = SPEC_TO_TEAM[val.toLowerCase()];
+      }
+    }
+    save();
+  });
+
+  on('m-spec-custom', 'input', function (e) {
+    S.meta.specialist = e.target.value;
+    save();
+  });
+
+  on('m-team', 'change', function (e) {
+    S.meta.team = e.target.value;
+    save();
+  });
+
+  on('m-date', 'input', function (e) {
+    S.meta.date = e.target.value;
+    save();
+  });
+
+  on('b-today', 'click', function () {
+    S.meta.date = todayStr();
+    save();
+    toast('Date set to today');
+  });
+
+  on('b-reset', 'click', function () {
+    ask(
+      'Start new on-call list?',
+      'This will clear all ' + S.items.length + ' referral(s) and set the date to today.\nUndo is available if you need to bring them back.',
+      function () {
+        S.items = [];
+        S.meta.date = todayStr();
+        flt = 'all';
+        col = {};
+        save();
+        toast('Started new on-call list — Undo available');
+      }
+    );
+  });
+
+  on('b-new', 'click', function () { openReferralModal({ cat: flt === 'all' ? 'primary' : flt }); });
+  on('b-undo', 'click', doUndo);
+  on('tundo', 'click', doUndo);
+  on('b-copy', 'click', copyMessage);
+  on('b-send', 'click', sendWhatsApp);
+  on('b-exp', 'click', function () { col = {}; renderBoard(); });
+  on('b-col', 'click', function () {
+    CATS.forEach(function (c) { col[c.k] = 1; });
+    renderBoard();
+  });
+
+  on('q', 'input', function (e) {
+    q = e.target.value.trim().toLowerCase();
+    renderBoard();
+  });
+
+  on('cf-ok', 'click', function () {
+    var fn = cfFn;
+    cfFn = null;
+    shutModal('cf');
+    if (fn) fn();
+  });
+
+  on('p-form', 'submit', function (e) {
+    e.preventDefault();
+    var num = Math.max(1, parseInt($('p-num').value, 10) || nextRefNum());
+    var name = $('p-name').value.trim();
+    var age = $('p-age').value.trim();
+    var dx = $('p-dx').value.trim();
+    var ptNote = $('p-ptnote').value.trim();
+    var plan = $('p-plan').value.trim();
+    if (!name || !age || !dx || !plan) return;
+
+    var obj = {
+      id: M.id || uid(),
+      num: num,
+      name: name,
+      age: age,
+      category: M.cat,
+      primaryTeamNote: ptNote,
+      dx: dx,
+      plan: plan
+    };
+
+    var idx = M.id ? S.items.findIndex(function (x) { return x.id === M.id; }) : -1;
+    if (idx > -1) S.items[idx] = obj;
+    else S.items.push(obj);
+
+    shutModal('pm');
+    save();
+    toast('Saved #' + num + ' ' + name);
+  });
+
+  // Import modal handlers
+  on('b-imp', 'click', function () {
+    $('i-text').value = '';
+    previewImport();
+    openModal('im');
+    setTimeout(function () { $('i-text').focus(); }, 40);
+  });
+
+  on('i-paste', 'click', function () {
+    var ta = $('i-text');
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(function (t) {
+        if (t) {
+          ta.value = t;
+          previewImport();
+          toast('Pasted!');
+        } else {
+          ta.focus();
+          toast('Paste into the box (long-press → Paste)', 'ℹ️');
+        }
+      }, function () {
+        ta.focus();
+        toast('Paste into the box (long-press → Paste)', 'ℹ️');
+      });
+    } else {
+      ta.focus();
+      toast('Paste into the box (long-press → Paste)', 'ℹ️');
+    }
+  });
+
+  on('i-sample', 'click', function () {
+    $('i-text').value = SAMPLE_LIST;
+    previewImport();
+    toast('Loaded sample list', '📋');
+  });
+
+  on('i-clear', 'click', function () {
+    $('i-text').value = '';
+    previewImport();
+  });
+
+  var impTimer = 0;
+  on('i-text', 'input', function () {
+    clearTimeout(impTimer);
+    impTimer = setTimeout(previewImport, 180);
+  });
+
+  on('i-go', 'click', function () {
+    var txt = $('i-text').value.trim();
+    if (!txt) return;
+    try {
+      var r = parseAdmissionList(txt);
+      if (!r.items.length) return toast('No referrals found', '⚠️');
+      S = r;
+      flt = 'all';
+      col = {};
+      shutModal('im');
+      save();
+      toast('Imported ' + r.items.length + ' referrals — Undo available');
+    } catch (e) {
+      toast('Import failed: ' + e.message, '⚠️');
+    }
+  });
+
+  // Theme Toggle
+  var th = 'auto';
+  try { th = localStorage.getItem('welldone_theme') || 'auto'; } catch (e) {}
+  function applyTheme() {
+    if (th === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', th);
+    $('b-theme').textContent = { auto: '◐', light: '☀', dark: '☾' }[th] || '◐';
+    $('b-theme').title = 'Theme: ' + th + ' (click to switch)';
+  }
+  on('b-theme', 'click', function () {
+    th = { auto: 'light', light: 'dark', dark: 'auto' }[th] || 'auto';
+    try { localStorage.setItem('welldone_theme', th); } catch (e) {}
+    applyTheme();
+    toast('Theme: ' + th, '🎨');
+  });
+  applyTheme();
+
+  // Delegated Click Handler
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-a]');
+    if (!el) return;
+    var a = el.dataset.a;
+    var v = el.dataset.v;
+    var id = el.dataset.i;
+
+    if (a === 'close') {
+      var mb = el.closest('.mb');
+      if (mb) shutModal(mb.id);
+    } else if (a === 'tab') {
+      tab = v;
+      render();
+    } else if (a === 'flt') {
+      flt = v;
+      render();
+    } else if (a === 'tog') {
+      col[v] = !col[v];
+      renderBoard();
+    } else if (a === 'add') {
+      openReferralModal({ cat: v });
+    } else if (a === 'edit') {
+      openReferralModal({ id: id });
+    } else if (a === 'mcat') {
+      M.cat = v;
+      renderCatButtons();
+    } else if (a === 'move') {
+      var it = S.items.find(function (x) { return x.id === id; });
+      if (it && CAT_MAP[v]) {
+        it.category = v;
+        save();
+        toast(it.name + ' → ' + CAT_MAP[v].n);
+      }
+    } else if (a === 'del') {
+      var target = S.items.find(function (x) { return x.id === id; });
+      if (!target) return;
+      ask('Delete referral?', 'Remove #' + target.num + ' ' + target.name + ' from the admission list? Undo is available.', function () {
+        S.items = S.items.filter(function (x) { return x.id !== id; });
+        save();
+        toast('Deleted ' + target.name);
+      });
+    }
+  });
+
+  // Keyboard shortcuts & modal focus trap
+  document.addEventListener('keydown', function (e) {
+    var tg = e.target;
+    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName);
+    var dialog = activeDialog();
+    if (dialog) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        shutModal(dialog.id);
+      }
+      if (e.key === 'Tab') {
+        var items = focusable(dialog);
+        var first = items[0];
+        var last = items[items.length - 1];
+        if (e.shiftKey && (tg === first || !dialog.contains(tg))) {
+          e.preventDefault();
+          if (last) last.focus();
+        }
+        if (!e.shiftKey && (tg === last || !dialog.contains(tg))) {
+          e.preventDefault();
+          if (first) first.focus();
+        }
+      }
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing) {
+      e.preventDefault();
+      doUndo();
+    } else if (e.key === '/' && !typing && !document.querySelector('.mb:not(.hidden)')) {
+      e.preventDefault();
+      if (tab !== 'board') { tab = 'board'; render(); }
+      $('q').focus();
+    }
+  });
+
+  window.addEventListener('pagehide', persist);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) persist();
+  });
+
+  var rz = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(rz);
+    rz = setTimeout(view, 100);
+  });
+
+  initSelectors();
+  render();
+})();
+</script>
+</body>
+</html>
