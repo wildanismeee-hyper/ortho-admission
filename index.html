@@ -2,1821 +2,2084 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy"
-content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 
 <title>On-Call Pad</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 :root {
-  --bg:#f1f5f9;
-  --surface:#ffffff;
-  --alt:#f8fafc;
-  --border:#e2e8f0;
-  --text:#0f172a;
-  --muted:#64748b;
-  --primary:#059669;
-  --paper:#efeae2;
-  color-scheme:light;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --alt: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #52637a;
+  --green: #047857;
+  --paper: #efeae2;
+  --card-radius: 14px;
+  --control-radius: 10px;
+  color-scheme: light;
 }
 
 html.dark {
-  --bg:#0b1220;
-  --surface:#111a2b;
-  --alt:#16213a;
-  --border:#273c57;
-  --text:#e6edf7;
-  --muted:#a3b4ca;
-  --paper:#091820;
-  color-scheme:dark;
-}
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+  --bg: #0b1220;
+  --surface: #111a2b;
+  --alt: #16213a;
+  --border: #31415a;
+  --text: #e6edf7;
+  --muted: #aec0d9;
+  --paper: #091820;
+  color-scheme: dark;
 }
 
 body {
-  background:var(--bg);
-  color:var(--text);
-  font:14px/1.5 -apple-system,BlinkMacSystemFont,
-       "Segoe UI",Roboto,Arial,sans-serif;
-  -webkit-tap-highlight-color:transparent;
-  padding-bottom:40px;
+  margin: auto;
+  max-width: 1360px;
+  padding: 12px 14px 36px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
 
-.wrap {
-  max-width:1360px;
-  margin:auto;
-  padding:0 14px;
+button, input, textarea, select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--control-radius);
+  min-width: 0;
+  background-clip: padding-box;
 }
 
-header {
-  background:var(--surface);
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  z-index:10;
-  padding-top:env(safe-area-inset-top);
+input, select, textarea {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  min-height: 46px;
+  font-size: 16px;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
-.header-inner,
-.row,
-.actions,
-.brand,
-.meta,
-.card-head {
-  display:flex;
-  align-items:center;
-  gap:8px;
+select {
+  padding-right: 32px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 17px) 52%,
+    calc(100% - 12px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
 }
 
-.header-inner {
-  justify-content:space-between;
-  flex-wrap:wrap;
-  padding:10px 0;
-}
-
-.brand {
-  gap:10px;
-}
-
-.logo {
-  width:40px;
-  height:40px;
-  display:grid;
-  place-items:center;
-  background:#059669;
-  border-radius:12px;
-  font-size:20px;
-}
-
-h1 {
-  font-size:16px;
-  letter-spacing:-.3px;
-}
-
-h2 {
-  font-size:14px;
-}
-
-small {
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-}
-
-.meta {
-  background:var(--alt);
-  border:1px solid var(--border);
-  padding:5px;
-  border-radius:12px;
-}
-
-button,
-input,
-select,
 textarea {
-  font:inherit;
-  color:inherit;
+  resize: vertical;
+  line-height: 1.5;
 }
 
 button {
-  cursor:pointer;
-  min-height:42px;
-  border:1px solid var(--border);
-  background:var(--alt);
-  padding:8px 12px;
-  border-radius:10px;
-  font-weight:600;
-  font-size:12px;
-  transition:transform .15s,opacity .15s;
+  cursor: pointer;
+  padding: 8px 12px;
+  min-height: 42px;
+  font-size: 12px;
+  font-weight: 650;
+  background: var(--alt);
+  touch-action: manipulation;
 }
 
 button:active {
-  transform:scale(.97);
+  transform: scale(.97);
 }
 
-button:disabled {
-  opacity:.45;
-  cursor:default;
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 1px;
 }
 
-input,
-select,
-textarea {
-  background:var(--surface);
-  border:1px solid var(--border);
-  padding:11px;
-  border-radius:10px;
-  width:100%;
-  min-width:0;
-  font-size:16px;
-  margin-top:5px;
+button.main {
+  background: var(--green);
+  color: white;
+  border-color: transparent;
+  flex: 1;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-  outline:2px solid #10b981;
-  outline-offset:1px;
+button.main:hover {
+  background: #05664e;
 }
 
-textarea {
-  resize:vertical;
-  line-height:1.5;
+[hidden] {
+  display: none !important;
+}
+
+header, section, form, dialog, #panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  color: var(--text);
+}
+
+header, section, form {
+  padding: 13px;
+  margin-bottom: 12px;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.brand, .meta, .actions, .line, .tabs, .sendActions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.brand {
+  gap: 10px;
+}
+
+.logo {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  background: #059669;
+  color: white;
+  border-radius: var(--control-radius);
+  font-size: 21px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 17px;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0;
+}
+
+small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 9px 0 15px;
+}
+
+.meta {
+  background: var(--alt);
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  flex-wrap: nowrap;
 }
 
 .meta input {
-  width:145px;
-  margin:0;
-  padding:7px;
+  width: 148px;
+  min-height: 39px;
+  margin: 0;
+  padding: 5px;
+  font-size: 14px;
 }
 
-#time {
-  width:115px;
+#hour {
+  width: 116px;
 }
 
-label {
-  display:block;
-  font-size:12px;
-  font-weight:600;
-  flex:1;
-  min-width:0;
-  margin-bottom:12px;
+#theme {
+  min-width: 73px;
 }
 
-.primary {
-  background:#047857;
-  color:white;
-  border-color:transparent;
+#openImport, #inspect {
+  background: #4f46e5;
+  color: white;
+  border-color: transparent;
 }
 
-.indigo {
-  background:#4f46e5;
-  color:white;
-  border-color:transparent;
+#copy {
+  background: var(--green);
+  color: white;
+  border-color: transparent;
 }
 
-.danger {
-  background:#e11d48;
-  color:white;
-  border-color:transparent;
+#reset {
+  background: #fef3c7;
+  color: #92400e;
 }
 
-.amber {
-  background:#fef3c7;
-  color:#92400e;
-  border-color:#fde68a;
+#remove {
+  background: #fee2e2;
+  color: #991b1b;
 }
 
-.bar {
-  background:var(--surface);
-  border-bottom:1px solid var(--border);
-  padding:9px 0;
+#total {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 11px 13px;
 }
 
-.pills {
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
+#total .line, #stats span {
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  white-space: nowrap;
 }
 
-.pill {
-  background:var(--alt);
-  border:1px solid var(--border);
-  font-size:12px;
-  font-weight:700;
-  padding:5px 11px;
-  border-radius:100px;
+#total .line {
+  background: var(--text);
+  color: var(--surface);
 }
 
-.pill.total {
-  background:var(--text);
-  color:var(--surface);
+#stats {
+  display: contents;
 }
 
-.pill.c0 { color:#059669; }
-.pill.c1 { color:#0891b2; }
-.pill.c2 { color:#d97706; }
-.pill.c3 { color:#059669; }
-.pill.c4 { color:#e11d48; }
+#stats span {
+  background: var(--alt);
+  border: 1px solid var(--border);
+  color: #047857;
+}
 
-.dark .pill.c0,
-.dark .pill.c3 { color:#6ee7b7; }
+#stats span:nth-child(2) {
+  color: #087594;
+}
 
-.dark .pill.c1 { color:#67e8f9; }
-.dark .pill.c2 { color:#fcd34d; }
-.dark .pill.c4 { color:#fda4af; }
+#stats span:nth-child(3) {
+  color: #a55104;
+}
+
+#stats span:nth-child(5) {
+  color: #be123c;
+}
+
+.dark #stats span {
+  color: #71e6b8;
+}
+
+.dark #stats span:nth-child(2) {
+  color: #75dcff;
+}
+
+.dark #stats span:nth-child(3) {
+  color: #ffcf76;
+}
+
+.dark #stats span:nth-child(5) {
+  color: #ffa5bb;
+}
 
 .tabs {
-  display:flex;
-  gap:4px;
-  background:var(--border);
-  border-radius:12px;
-  max-width:520px;
-  padding:4px;
-  margin:12px 0;
+  background: var(--border);
+  border-radius: 13px;
+  padding: 3px;
+  max-width: 520px;
+  margin-bottom: 12px;
+  gap: 3px;
 }
 
 .tabs button {
-  flex:1;
-  background:transparent;
-  border:0;
-  color:var(--muted);
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
 }
 
-.tabs button.active {
-  background:var(--surface);
-  color:var(--text);
-  box-shadow:0 1px 3px #0002;
+.tabs button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px #0002;
 }
 
 .grid {
-  display:grid;
-  grid-template-columns:minmax(0,7fr) minmax(340px,4fr);
-  gap:16px;
-  align-items:start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 
-.card {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:14px;
-  overflow:hidden;
-  margin-bottom:14px;
+.grid > div {
+  min-width: 0;
 }
 
-.card-head {
-  justify-content:space-between;
-  background:var(--alt);
-  border-bottom:1px solid var(--border);
-  padding:12px 14px;
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 10px 0;
+  min-width: 0;
+  flex: 1;
 }
 
-.card-body {
-  padding:14px;
+.line {
+  justify-content: space-between;
 }
 
-.hint {
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:12px;
+form, main section {
+  overflow: hidden;
 }
 
-.grow {
-  flex:1;
+form h2, main h2 {
+  background: var(--alt);
+  padding: 11px 13px;
+  font-size: 14px;
 }
 
-.case {
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  padding:13px;
-  gap:10px;
-  border-bottom:1px solid var(--border);
+form h2 {
+  margin: -13px -13px 10px;
 }
 
-.case:last-child {
-  border-bottom:0;
+main section {
+  padding: 0;
 }
 
-.case-text {
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  flex:1;
+article {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  gap: 10px;
 }
 
-.case-number {
-  font-size:14px;
-  font-weight:700;
-  margin-bottom:4px;
+article div {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
-.empty {
-  padding:14px;
-  color:var(--muted);
-  font-size:12px;
+article button {
+  flex-shrink: 0;
 }
 
-#outputPanel {
-  position:sticky;
-  top:100px;
+#panel {
+  background: var(--paper);
+  padding: 14px;
+  overflow: hidden;
+  align-self: start;
+  min-width: 0;
 }
 
-.whatsapp-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:12px 14px;
-  color:white;
-  background:#075e54;
+.wh {
+  background: #075e54;
+  color: white;
+  margin: -14px -14px 14px;
+  padding: 12px 14px;
 }
 
-.whatsapp-head small {
-  color:#d1fae5;
+.wh small {
+  color: #e5fff8;
 }
 
-.whatsapp-head button {
-  background:#ffffff25;
-  color:white;
-  border:0;
+#copy2 {
+  background: #ffffff30;
+  color: white;
+  border: 0;
 }
 
-.whatsapp-body {
-  background:var(--paper);
-  padding:14px;
+#preview, #sample, #paste {
+  background: var(--surface);
+  font: 13px/1.55 ui-monospace, Menlo, monospace;
+  color: var(--text);
+  padding: 14px;
+  border-radius: var(--control-radius);
 }
 
 #preview {
-  background:var(--surface);
-  height:62vh;
-  min-height:360px;
-  margin:0;
-  border:0;
-  border-radius:0 12px 12px 12px;
-  padding:14px;
-  font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;
+  height: 55vh;
+  min-height: 300px;
+}
+
+.sendActions {
+  margin-top: 12px;
+  align-items: stretch;
+}
+
+.sendActions button {
+  min-height: 46px;
+  font-size: 14px;
+}
+
+#sendWA {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+#panel p {
+  color: var(--text);
+  font-size: 13px;
+  margin-bottom: 0;
 }
 
 dialog {
-  background:var(--surface);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:18px;
-  width:min(94vw,560px);
-  max-height:90dvh;
-  margin:auto;
-  padding:18px;
-  overflow:auto;
-  box-shadow:0 20px 60px #0004;
+  width: min(94vw, 520px);
+  max-height: 90dvh;
+  padding: 16px;
+  box-shadow: 0 20px 50px #0005;
 }
 
 dialog::backdrop {
-  background:#02061799;
-  backdrop-filter:blur(3px);
+  background: #03132399;
 }
 
 dialog textarea {
-  margin:10px 0;
-  font:14px/1.5 ui-monospace,monospace;
+  margin: 12px 0;
 }
 
 #issues {
-  white-space:pre-wrap;
-  font-size:13px;
-  color:#b45309;
-  margin:12px 0;
-  max-height:180px;
-  overflow:auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 20vh;
+  overflow: auto;
+  color: #b45309;
+  margin: 10px 0;
+  font-size: 13px;
 }
 
 .dark #issues {
-  color:#fcd34d;
+  color: #ffd181;
 }
 
-#toast {
-  position:fixed;
-  bottom:25px;
-  left:50%;
-  transform:translateX(-50%);
-  max-width:90vw;
-  width:max-content;
-  background:#064e3b;
-  color:white;
-  padding:12px 20px;
-  border-radius:12px;
-  box-shadow:0 4px 20px #0003;
-  z-index:100;
-  text-align:center;
-  pointer-events:none;
+#apply {
+  width: 100%;
 }
 
-#toast:empty,
-[hidden] {
-  display:none !important;
+#notice {
+  position: fixed;
+  bottom: 15px;
+  left: 5%;
+  right: 5%;
+  background: #142f29;
+  color: white;
+  text-align: center;
+  padding: 13px;
+  border-radius: 12px;
+  z-index: 10;
+  pointer-events: none;
 }
 
-#entry,
-#caseList,
-#outputPanel {
-  scroll-margin-top:130px;
+#notice:empty {
+  display: none;
 }
 
-footer {
-  text-align:center;
-  padding:20px;
-  font-size:11px;
-  color:var(--muted);
+#entry, #panel, main {
+  scroll-margin-top: 150px;
 }
 
-@media(max-width:1023px) {
+textarea, dialog, #issues {
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+
+@media(min-width:1024px) {
   .grid {
-    grid-template-columns:1fr;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 16px;
+    align-items: start;
   }
 
-  #outputPanel {
-    position:static;
+  #panel {
+    position: sticky;
+    top: 110px;
   }
 
   #preview {
-    height:60vh;
+    height: 58vh;
   }
 }
 
-@media(max-width:720px) {
+@media(max-width:800px) {
   header {
-    position:static;
+    position: relative;
+    padding: 10px;
   }
 
-  .meta,
-  .actions {
-    width:100%;
+  .actions, .meta {
+    width: 100%;
+  }
+
+  .meta {
+    gap: 4px;
   }
 
   .meta input {
-    width:0;
-    flex:1.3;
+    width: 0;
+    flex: 1.15;
+    font-size: 16px;
+    padding-inline: 3px;
   }
 
-  #time {
-    width:0;
-    flex:1;
-  }
-
-  .actions {
-    gap:5px;
-    flex-wrap:wrap;
+  #hour {
+    width: 0;
+    flex: 1;
   }
 
   .actions button {
-    flex:auto;
-    padding:8px;
+    flex: auto;
+    padding-inline: 5px;
   }
 
   .tabs {
-    position:sticky;
-    top:5px;
-    z-index:5;
-    max-width:none;
+    position: sticky;
+    top: 0;
+    z-index: 3;
   }
 
-  .tabs button {
-    padding-inline:5px;
+  #entry, #panel, main {
+    scroll-margin-top: 58px;
   }
 
-  #entry,
-  #caseList,
-  #outputPanel {
-    scroll-margin-top:65px;
+  #paste {
+    font-size: 16px;
+  }
+}
+
+@media(max-width:425px) {
+  .brand {
+    min-height: 42px;
+    padding-right: 60px;
   }
 
-  dialog textarea {
-    font-size:16px;
+  #now {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+}
+
+@media(max-width:370px) {
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media(max-width:355px) {
+  body {
+    padding-inline: 7px;
+  }
+
+  header {
+    padding-inline: 7px;
+  }
+
+  .meta {
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .sendActions button {
+    font-size: 13px;
+    padding-inline: 6px;
   }
 }
 </style>
 </head>
 
-<body spellcheck="false">
+<body autocomplete="off" spellcheck="false">
 
 <header>
-  <div class="wrap">
-    <div class="header-inner">
+  <div class="brand">
+    <div class="logo">🏥</div>
+    <h1>
+      On-Call Pad
+      <small>Admission List</small>
+    </h1>
+  </div>
 
-      <div class="brand">
-        <div class="logo">🏥</div>
-        <div>
-          <h1>On-Call Pad</h1>
-          <small>Orthopaedic Admission List</small>
-        </div>
-      </div>
+  <div class="meta">
+    <input type="date" id="day" aria-label="Date" required>
+    <span>@</span>
+    <input type="time" id="hour" aria-label="Time" required>
+    <button id="now">Now</button>
+  </div>
 
-      <div class="meta">
-        <input type="date" id="date" aria-label="Date">
-        <span>@</span>
-        <input type="time" id="time" aria-label="Time">
-        <button id="now">Now</button>
-      </div>
-
-      <div class="actions">
-        <button id="theme">🌓 Auto</button>
-        <button class="indigo" id="openImport">
-          📋 Import
-        </button>
-        <button class="primary" id="copy">
-          📄 Copy
-        </button>
-        <button class="amber" id="reset">
-          Reset
-        </button>
-      </div>
-
-    </div>
+  <div class="actions">
+    <button id="theme">🌓 Auto</button>
+    <button id="openImport">📋 Paste template</button>
+    <button id="copy">Copy</button>
+    <button id="reset">Reset</button>
   </div>
 </header>
 
-<div class="bar">
-  <div class="wrap">
-    <div class="pills" id="summary"></div>
+<section id="total">
+  <div class="line">
+    <b>Total referrals</b>
+    <strong id="count">0</strong>
   </div>
+  <div id="stats"></div>
+</section>
+
+<div class="tabs">
+  <button id="addTab" aria-pressed="true">+ Referral</button>
+  <button id="listTab" aria-pressed="false">List</button>
+  <button id="view" aria-pressed="false">💬 Output</button>
 </div>
 
-<div class="wrap">
+<div class="grid">
+  <div>
+    <section>
+      <label>
+        Specialist on-call
+        <select id="roster"></select>
+      </label>
 
-  <div class="tabs">
-    <button class="active" data-target="entry">
-      ➕ Referral
-    </button>
-    <button data-target="caseList">
-      📋 Cases
-    </button>
-    <button data-target="outputPanel">
-      💬 Output
-    </button>
+      <label>
+        On-call name or code
+        <input id="spec" placeholder="Enter manually" autocomplete="off">
+      </label>
+    </section>
+
+    <form id="entry" autocomplete="off">
+      <h2 id="heading">Add referral</h2>
+
+      <p>
+        Use initials or an alias. Leave out identifying details.
+        Entries are cleared when this page is reloaded or closed.
+      </p>
+
+      <div class="line">
+        <label style="flex:.65">
+          Referral no.
+          <input id="num" inputmode="numeric"
+                 pattern="[1-9][0-9]{0,5}" required>
+        </label>
+
+        <label>
+          Category
+          <select id="cat"></select>
+        </label>
+      </div>
+
+      <div class="line">
+        <label style="flex:1.7">
+          Name
+          <input id="personName" placeholder="Initials or alias"
+                 autocomplete="off" autocorrect="off">
+        </label>
+
+        <label>
+          Age (optional)
+          <input id="personAge" placeholder="25 / 6mo"
+                 autocomplete="off" autocorrect="off">
+        </label>
+      </div>
+
+      <small>
+        Leave blank if unknown. Examples include 25, 6mo, 2wk and 3d.
+      </small>
+
+      <label id="suffixBox" hidden>
+        Additional details
+        <input id="suffix" autocomplete="off">
+      </label>
+
+      <label id="extraBox" hidden>
+        Additional imported text
+        <textarea id="extra" rows="2"></textarea>
+      </label>
+
+      <label>
+        Dx (optional)
+        <textarea id="dx" rows="3"
+                  placeholder="Enter diagnosis"></textarea>
+      </label>
+
+      <label>
+        Plan (optional)
+        <textarea id="plan" rows="4"
+                  placeholder="Enter one action per line"></textarea>
+      </label>
+
+      <small>
+        Bullets and numbered items will be formatted automatically.
+      </small>
+
+      <div class="line" style="margin-top:15px">
+        <button type="button" id="cancel" hidden>Cancel</button>
+        <button type="submit" class="main" id="save">+ Add</button>
+        <button type="button" id="remove" hidden>Remove</button>
+      </div>
+    </form>
+
+    <main id="caseList"></main>
   </div>
 
-  <div class="grid">
-
-    <div>
-
-      <section class="card">
-        <div class="card-head">
-          <h2>👨‍⚕️ Specialist on-call</h2>
-          <span id="colourBadge">🟢</span>
-        </div>
-
-        <div class="card-body">
-          <label>
-            Select specialist
-            <select id="specialist"></select>
-          </label>
-
-          <label>
-            Manual entry
-            <input
-              id="specialistText"
-              autocomplete="off"
-              placeholder="Enter specialist or duty code">
-          </label>
-        </div>
-      </section>
-
-      <form class="card" id="entry" autocomplete="off">
-
-        <div class="card-head">
-          <h2 id="entryTitle">➕ New Referral</h2>
-        </div>
-
-        <div class="card-body">
-
-          <p class="hint">
-            De-identified notes only. Do not enter patient
-            names or identification numbers. Entries are
-            cleared when this page is refreshed or closed.
-          </p>
-
-          <div class="row">
-            <label style="flex:.6">
-              Referral No.
-              <input
-                id="number"
-                inputmode="numeric"
-                pattern="[1-9][0-9]{0,5}"
-                required>
-            </label>
-
-            <label>
-              Category
-              <select id="category"></select>
-            </label>
-          </div>
-
-          <label>
-            Notes
-            <textarea
-              id="notes"
-              rows="2"
-              placeholder="Optional notes"></textarea>
-          </label>
-
-          <label>
-            Dx
-            <textarea
-              id="dx"
-              rows="3"
-              placeholder="Diagnosis"></textarea>
-          </label>
-
-          <label>
-            Plan
-            <textarea
-              id="plan"
-              rows="4"
-              placeholder="Management plan"></textarea>
-          </label>
-
-          <div class="row">
-            <button type="button" id="cancel" hidden>
-              Cancel
-            </button>
-
-            <button
-              type="submit"
-              class="primary grow"
-              id="save">
-              + Add Referral
-            </button>
-
-            <button
-              type="button"
-              class="danger"
-              id="remove"
-              hidden>
-              Delete
-            </button>
-          </div>
-
-        </div>
-      </form>
-
-      <main id="caseList"></main>
-
+  <aside id="panel">
+    <div class="wh line">
+      <b>
+        WhatsApp Output
+        <small id="live">Live</small>
+      </b>
+      <button id="copy2">Copy</button>
     </div>
 
-    <aside class="card" id="outputPanel">
+    <textarea readonly id="preview"
+              aria-label="WhatsApp text"></textarea>
 
-      <div class="whatsapp-head">
-        <div>
-          <b>💬 WhatsApp Output</b>
-          <small id="live">Live · 0 referrals</small>
-        </div>
+    <div class="sendActions">
+      <button type="button" class="main" id="sendWA">
+        <svg width="19" height="19" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round"
+             stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 3 3 10l7 3 3 8 8-18ZM10 13 21 3"/>
+        </svg>
+        Send to WhatsApp
+      </button>
 
-        <button id="copy2">Copy</button>
-      </div>
+      <button id="deviceShare" hidden>Share…</button>
+    </div>
 
-      <div class="whatsapp-body">
-        <textarea
-          id="preview"
-          readonly
-          aria-label="WhatsApp preview"></textarea>
-      </div>
-
-      <div class="card-body">
-        <small>
-          Review before sharing. Nothing is sent automatically.
-        </small>
-      </div>
-
-    </aside>
-
-  </div>
-
+    <p>
+      Check for identifying details first. Choose your group
+      and tap Send in WhatsApp. If it doesn't open, use Copy.
+    </p>
+  </aside>
 </div>
 
-<dialog id="importDialog">
-
-  <div class="row" style="justify-content:space-between">
-    <h2>📋 Import Admission List</h2>
-    <button id="closeImport">✕</button>
+<dialog id="importer">
+  <div class="line">
+    <h2>Import WhatsApp template</h2>
+    <button id="dismiss">Cancel</button>
   </div>
 
-  <p class="hint" style="margin-top:12px">
-    Paste a blank or populated de-identified admission
-    list. All totals will be recalculated.
+  <p>
+    Paste a de-identified admission list. Bold headings,
+    quoted categories, emoji numbers, ordinary numbers,
+    bullets and common abbreviations are supported.
+    Check the preview before replacing your list.
   </p>
 
-  <textarea
-    id="paste"
-    rows="10"
-    autocomplete="off"
-    placeholder="Paste your WhatsApp template here...">
-  </textarea>
+  <textarea id="paste" rows="8"
+            placeholder="Paste your admission list here…"
+            autocomplete="off"></textarea>
 
-  <div class="row">
-    <button id="clearPaste">Clear</button>
-    <button class="indigo grow" id="checkImport">
-      Preview Import
-    </button>
+  <div class="line">
+    <button id="wipe">Clear</button>
+    <button id="inspect">Preview import</button>
   </div>
 
   <div id="issues" role="status"></div>
 
-  <textarea
-    id="importPreview"
-    rows="10"
-    readonly
-    hidden>
-  </textarea>
+  <textarea id="sample" rows="12" readonly hidden
+            aria-label="Import preview"></textarea>
 
-  <button
-    class="primary"
-    id="applyImport"
-    style="width:100%"
-    hidden>
-    Confirm Import
+  <button class="main" id="apply" hidden>
+    Replace list
   </button>
-
 </dialog>
 
-<div id="toast" role="status"></div>
-
-<footer>
-  On-Call Pad · Orthopaedics
-</footer>
+<div id="notice" role="status"></div>
 
 <script>
-"use strict";
+'use strict';
 
 const $ = id => document.getElementById(id);
 
-const categories = [
-  "Primary",
-  "Peri",
-  "Pending",
-  "Discharge",
-  "AOR Discharge"
+const groups = [
+  'Primary',
+  'Peri',
+  'Pending',
+  'Discharge',
+  'AOR Discharge'
 ];
 
 /*
-  SPECIALIST CONFIGURATION
-
-  Replace the placeholders with your department's
-  authorised specialist labels before private use.
-
-  Format: ["Specialist name", "Colour emoji"]
+  Replace placeholder labels here if appropriate.
+  Avoid publishing private staff information publicly.
 */
 
 const roster = [
-  ["Specialist 01", "🔴"],
-  ["Specialist 02", "🔴"],
-  ["Specialist 03", "🔴"],
-
-  ["Specialist 04", "🟣"],
-  ["Specialist 05", "🟣"],
-  ["Specialist 06", "🟣"],
-
-  ["Specialist 07", "🔵"],
-  ["Specialist 08", "🔵"],
-
-  ["Specialist 09", "🟡"],
-  ["Specialist 10", "🟡"],
-  ["Specialist 11", "🟡"],
-  ["Specialist 12", "🟡"],
-
-  ["Specialist 13", "⚪"],
-
-  ["Specialist 14", "🟢"],
-  ["Specialist 15", "🟢"],
-  ["Specialist 16", "🟢"]
+  ['Specialist 01', '🔴'],
+  ['Specialist 02', '🔴'],
+  ['Specialist 03', '🔴'],
+  ['Specialist 04', '🟣'],
+  ['Specialist 05', '🟣'],
+  ['Specialist 06', '🟣'],
+  ['Specialist 07', '🔵'],
+  ['Specialist 08', '🔵'],
+  ['Specialist 09', '🟡'],
+  ['Specialist 10', '🟡'],
+  ['Specialist 11', '🟡'],
+  ['Specialist 12', '🟡'],
+  ['Specialist 13', '⚪'],
+  ['Specialist 14', '🟢'],
+  ['Specialist 15', '🟢'],
+  ['Specialist 16', '🟢']
 ];
 
-let cases = [];
+let rows = [];
 let editing = null;
 let pendingImport = null;
-let themeMode = 0;
-let toastTimer;
+let timer;
 
-const systemTheme =
-  window.matchMedia("(prefers-color-scheme: dark)");
-
-categories.forEach(category => {
-  $("category").add(new Option(category, category));
+groups.forEach(g => {
+  $('cat').add(new Option(g, g));
 });
 
-roster.forEach(([name, colour]) => {
-  $("specialist").add(
-    new Option(colour + " " + name, name)
-  );
+roster.forEach(([name]) => {
+  $('roster').add(new Option(name, name));
 });
 
-$("specialist").add(new Option("— None —", ""));
+$('roster').add(new Option('— None —', ''));
 
-function normaliseName(value) {
-  return value
-    .normalize("NFKC")
+function nameKey(s) {
+  return s.normalize('NFKC')
     .trim()
     .toLowerCase()
-    .replace(
-      /^(?:(?:mr|ms|miss|mrs|dr|prof|mdm)(?:\.\s*|\s+))+/,
-      ""
-    )
-    .replace(/[\s.]+/g, "");
+    .replace(/^(?:(?:mr|ms|miss|mrs|dr|prof|mdm)(?:\.\s*|\s+))+/, '')
+    .replace(/[\s.]+/g, '');
 }
 
-function findSpecialist(value) {
-  const key = normaliseName(value);
-
-  return key
-    ? roster.find(([name]) =>
-        normaliseName(name) === key
-      )
-    : undefined;
-}
-
-function getColour(value) {
-  return findSpecialist(value)?.[1] || "🟢";
+function specialist(s) {
+  const key = nameKey(s);
+  return key && roster.find(([name]) => nameKey(name) === key);
 }
 
 function notify(message) {
-  clearTimeout(toastTimer);
-
-  $("toast").textContent = message;
-
-  toastTimer = setTimeout(() => {
-    $("toast").textContent = "";
-  }, 3000);
+  clearTimeout(timer);
+  $('notice').textContent = message;
+  timer = setTimeout(() => {
+    $('notice').textContent = '';
+  }, 3200);
 }
 
 function setNow() {
-  const now = new Date();
+  const d = new Date();
 
-  $("date").value = new Date(
-    now.getTime() - now.getTimezoneOffset() * 60000
+  $('day').value = new Date(
+    +d - d.getTimezoneOffset() * 60000
   ).toISOString().slice(0, 10);
 
-  $("time").value =
-    now.toTimeString().slice(0, 5);
+  $('hour').value = d.toTimeString().slice(0, 5);
 }
 
-function applyTheme() {
-  const dark =
-    themeMode === 2 ||
-    (themeMode === 0 && systemTheme.matches);
-
-  document.documentElement.classList.toggle(
-    "dark",
-    dark
-  );
-
-  $("theme").textContent = [
-    "🌓 Auto",
-    "☀️ Light",
-    "🌙 Dark"
-  ][themeMode];
-}
-
-$("theme").onclick = () => {
-  themeMode = (themeMode + 1) % 3;
-  applyTheme();
-};
-
-systemTheme.addEventListener("change", applyTheme);
-
-function emojiNumber(number) {
-  const value = String(number);
-
-  if (value === "10") return "🔟";
-
-  return Array.from(
-    value,
-    digit => digit + "\uFE0F\u20E3"
-  ).join("");
-}
-
-function formatNotes(item) {
-  let text = "";
-
-  if (item.notes) {
-    text += "\n" + item.notes;
-  }
-
-  if (item.dx) {
-    text += "\nDx: " + item.dx;
-  }
-
-  if (item.plan) {
-    text += "\nPlan:\n" + item.plan;
-  }
-
-  return text;
-}
-
-function generateOutput(data) {
-  if (!data.date || !data.time) return "";
-
-  const [year, month, day] =
-    data.date.split("-");
-
-  const dateText =
-    `${day}/${month}/${year.slice(-2)}`;
-
-  const timeText =
-    data.time.replace(":", "");
-
-  const specialist = data.specialist.trim();
-  const colour = getColour(specialist);
-
-  const header =
-    `${colour}⭕️Admission List ` +
-    `${dateText} @ ${timeText}H⭕️${colour}`;
-
-  const lines = [
-    header,
-    "Specialist on-call:" +
-      (specialist ? " " + specialist : ""),
-    "",
-    "Total referral: " + data.cases.length,
-    ""
-  ];
-
-  const sections = [];
-
-  categories.forEach(category => {
-    const list = data.cases.filter(
-      item => item.category === category
-    );
-
-    lines.push(`${category}: ${list.length}`);
-
-    const section = [
-      `${category} (${list.length})`
-    ];
-
-    list.forEach(item => {
-      section.push(
-        emojiNumber(item.number) +
-        formatNotes(item)
-      );
-    });
-
-    sections.push(section.join("\n\n"));
-  });
-
-  return [
-    lines.join("\n"),
-    ...sections
-  ].join("\n\n");
-}
-
-function currentData() {
-  return {
-    date: $("date").value,
-    time: $("time").value,
-    specialist: $("specialistText").value.trim(),
-    cases
-  };
-}
-
-function render() {
-  const summary = $("summary");
-  const list = $("caseList");
-
-  summary.replaceChildren();
-  list.replaceChildren();
-
-  const specialist =
-    $("specialistText").value.trim();
-
-  const match = findSpecialist(specialist);
-
-  $("specialist").selectedIndex =
-    match
-      ? roster.indexOf(match)
-      : specialist
-        ? -1
-        : roster.length;
-
-  $("colourBadge").textContent =
-    getColour(specialist);
-
-  const total = document.createElement("span");
-
-  total.className = "pill total";
-  total.textContent =
-    "Total referral: " + cases.length;
-
-  summary.append(total);
-
-  categories.forEach((category, index) => {
-    const group = cases.filter(
-      item => item.category === category
-    );
-
-    const pill = document.createElement("span");
-
-    pill.className = "pill c" + index;
-    pill.textContent =
-      `${category}: ${group.length}`;
-
-    summary.append(pill);
-
-    const card = document.createElement("section");
-    card.className = "card";
-
-    const head = document.createElement("div");
-    head.className = "card-head";
-
-    const title = document.createElement("h2");
-    title.textContent =
-      `${category} (${group.length})`;
-
-    const add = document.createElement("button");
-    add.textContent = "+ Add";
-
-    add.onclick = () => {
-      if (editing || hasDraft()) {
-        if (!confirm("Discard current draft?")) return;
-      }
-
-      clearEntry();
-      $("category").value = category;
-      goTo("entry");
-    };
-
-    head.append(title, add);
-    card.append(head);
-
-    if (!group.length) {
-      const empty = document.createElement("div");
-
-      empty.className = "empty";
-      empty.textContent = "No referrals";
-
-      card.append(empty);
-    }
-
-    group.forEach(item => {
-      const article = document.createElement("article");
-      article.className = "case";
-
-      const content = document.createElement("div");
-      content.className = "case-text";
-
-      const number = document.createElement("div");
-      number.className = "case-number";
-      number.textContent = emojiNumber(item.number);
-
-      const description = document.createElement("div");
-      description.textContent =
-        formatNotes(item).trim();
-
-      content.append(number, description);
-
-      const edit = document.createElement("button");
-      edit.textContent = "Edit";
-
-      edit.onclick = () => editCase(item);
-
-      article.append(content, edit);
-      card.append(article);
-    });
-
-    list.append(card);
-  });
-
-  $("live").textContent =
-    `Live · ${cases.length} referrals`;
-
-  $("preview").value =
-    generateOutput(currentData());
-}
-
-function hasDraft() {
-  return Boolean(
-    $("notes").value.trim() ||
-    $("dx").value.trim() ||
-    $("plan").value.trim()
-  );
+function init() {
+  setNow();
+  rows = [];
+  editing = null;
+  $('spec').value = '';
+  $('cat').selectedIndex = 0;
+  clearEntry();
+  render();
 }
 
 function clearEntry() {
   editing = null;
 
-  $("entryTitle").textContent =
-    "➕ New Referral";
+  $('cancel').hidden = true;
+  $('remove').hidden = true;
+  $('save').textContent = '+ Add';
+  $('heading').textContent = 'Add referral';
 
-  $("save").textContent = "+ Add Referral";
+  $('num').value = Math.max(
+    0,
+    ...rows.map(r => Number(r.n))
+  ) + 1;
 
-  $("cancel").hidden = true;
-  $("remove").hidden = true;
+  $('suffixBox').hidden = true;
+  $('extraBox').hidden = true;
 
-  $("number").value =
-    cases.reduce(
-      (max, item) =>
-        Math.max(max, Number(item.number)),
-      0
-    ) + 1;
+  [
+    'personName',
+    'personAge',
+    'suffix',
+    'extra',
+    'dx',
+    'plan'
+  ].forEach(id => $(id).value = '');
 
-  $("notes").value = "";
-  $("dx").value = "";
-  $("plan").value = "";
-
-  $("number").setCustomValidity("");
+  $('num').setCustomValidity('');
 }
 
-function editCase(item) {
-  if ((editing || hasDraft()) &&
-      !confirm("Discard current draft?")) {
-    return;
-  }
+function edit(r) {
+  editing = r;
 
-  editing = item;
+  $('cancel').hidden = false;
+  $('remove').hidden = false;
+  $('heading').textContent = 'Edit #' + r.n;
+  $('save').textContent = 'Save';
 
-  $("entryTitle").textContent =
-    "Edit Referral #" + item.number;
+  $('num').value = r.n;
+  $('cat').value = r.g;
+  $('personName').value = r.name || '';
+  $('personAge').value = (r.age || '').replace(/^(\d+)yo$/, '$1');
 
-  $("number").value = item.number;
-  $("category").value = item.category;
-  $("notes").value = item.notes;
-  $("dx").value = item.dx;
-  $("plan").value = item.plan;
+  $('suffix').value = r.suffix || '';
+  $('extra').value = r.extra || '';
 
-  $("number").setCustomValidity("");
+  $('suffixBox').hidden = !r.suffix;
+  $('extraBox').hidden = !r.extra;
 
-  $("save").textContent = "Save Changes";
-  $("cancel").hidden = false;
-  $("remove").hidden = false;
+  $('dx').value = r.d || '';
+  $('plan').value = r.p || '';
 
-  goTo("entry");
+  $('num').setCustomValidity('');
+  $('entry').scrollIntoView({behavior: 'smooth'});
 }
 
-$("entry").onsubmit = event => {
-  event.preventDefault();
+function emoji(n) {
+  n = String(n);
 
-  const number = $("number").value.trim();
+  return n === '10'
+    ? '🔟'
+    : Array.from(n, c => c + '\uFE0F\u20E3').join('');
+}
 
-  if (cases.some(item =>
-    item !== editing &&
-    item.number === number
-  )) {
-    $("number").setCustomValidity(
-      "Referral number already exists."
-    );
+/* Automatic plan numbering */
 
-    $("number").reportValidity();
-    return;
+function numberedPlan(raw) {
+  const bullet =
+    /^(?:[•●◦▪▫‣⁃·○◆▶➤➢🔹🔸✓✔]\uFE0F?|[-–—](?!\d)|[+*](?=\s))\s*/u;
+
+  const number =
+    /^(?:(?:\d\uFE0F?\u20E3|🔟)+|\d+[.．:：](?!\d)|\d+[)\]]|\(\d+\)|\[\d+\]|\d+\s*[-–—](?=\s))\s*/u;
+
+  const items = [];
+
+  for (const line of (raw || '').split(/\r\n?|\n/)) {
+    let item = line
+      .replace(/[\u200B-\u200F\u2060\uFEFF]/g, '')
+      .trim();
+
+    item = item
+      .replace(bullet, '')
+      .replace(number, '')
+      .replace(bullet, '')
+      .trim();
+
+    if (item) {
+      items.push((items.length + 1) + '. ' + item);
+    }
   }
 
-  const item = {
-    number,
-    category: $("category").value,
-    notes: $("notes").value.trim(),
-    dx: $("dx").value.trim(),
-    plan: $("plan").value.trim()
-  };
+  return items.join('\n');
+}
 
-  if (editing) {
-    Object.assign(editing, item);
-  } else {
-    cases.push(item);
-  }
+/* Optional age handling */
 
-  clearEntry();
-  render();
+const missingAge =
+  /^(?:[-–—?._]+|n\s*\/?\s*a|nil|unknown|unk|not\s+(?:known|stated|given|available|provided|recorded)|tidak\s+diketahui|tiada|tbc|pending|unspecified)?$/i;
 
-  notify(
-    `#${number} · ${item.category} · Total ${cases.length}`
+function ageText(value) {
+  const a = String(value ?? '').trim();
+
+  if (missingAge.test(a)) return '';
+
+  const m = a.match(
+    /^(\d{1,3})\s*(y(?:\s*\/?\s*o|rs?|ears?(?:\s+old)?)?|tahun|mo(?:s|nths?)?|m|bulan|w(?:ks?|eeks?)?|minggu|d(?:ays?)?|hari)?$/i
   );
-};
 
-$("number").oninput = () => {
-  $("number").setCustomValidity("");
-};
+  if (!m) return a;
 
-$("cancel").onclick = clearEntry;
+  const unit = (m[2] || 'y').toLowerCase();
 
-$("remove").onclick = () => {
-  if (!editing) return;
+  const suffix =
+    /^(m(?!inggu)|b)/.test(unit) ? 'mo' :
+    /^(w|minggu)/.test(unit) ? 'wk' :
+    /^(d|h)/.test(unit) ? 'd' :
+    'yo';
 
-  if (confirm(
-    "Delete referral #" + editing.number + "?"
-  )) {
-    cases = cases.filter(
-      item => item !== editing
-    );
+  return String(Number(m[1])) + suffix;
+}
 
-    clearEntry();
-    render();
-    notify("Referral deleted");
+function tidyName(value) {
+  return value.trim().replace(/[,，\s]+$/, '').trim();
+}
+
+function splitDetails(value) {
+  const lines = value.trim().split('\n');
+
+  let name = lines.shift()
+    .replace(/^(?:name|nama)\s*[:：]\s*/i, '')
+    .trim();
+
+  let age = '';
+  let suffix = '';
+
+  const dash = name.search(/[—–]|\s+-{1,}\s+/);
+
+  if (dash > 0) {
+    suffix = name.slice(dash).trim();
+    name = name.slice(0, dash).trim();
   }
-};
 
-$("reset").onclick = () => {
-  if (!confirm(
-    "Clear all referrals and start a new list?"
-  )) return;
+  if (/^[-–—]+$/.test(suffix)) suffix = '';
 
-  cases = [];
-  $("specialistText").value = "";
-  $("category").selectedIndex = 0;
+  name = tidyName(name);
 
-  setNow();
-  clearEntry();
+  const blank = name.match(
+    /(?:[,，]\s*|\s*\(\s*|(?:^|\s+)(?:age|umur)\s*[:：]\s*)([^,，()]*)\)?$/i
+  );
+
+  if (
+    blank &&
+    missingAge.test(
+      blank[1]
+        .replace(/^(?:age|umur)\b\s*[:：]?\s*/i, '')
+        .trim()
+    )
+  ) {
+    name = tidyName(name.slice(0, blank.index));
+  }
+
+  const m = name.match(
+    /(?:^|[,，\s(]+)(?:(?:age|umur)\s*[:：]?\s*)?(\d{1,3}\s*(?:y(?:\s*\/?\s*o|rs?|ears?(?:\s+old)?)?|tahun|mo(?:s|nths?)?|m|bulan|w(?:ks?|eeks?)?|minggu|d(?:ays?)?|hari))(?=$|[),\s—–-])\)?(.*)$/i
+  ) || name.match(
+    /(?:[,，]\s*|\s*\(\s*|(?:^|\s+)(?:age|umur)\s*[:：]\s*)(\d{1,3})\s*\)?$/i
+  );
+
+  if (m) {
+    name = tidyName(name.slice(0, m.index));
+    age = ageText(m[1]);
+
+    suffix = [
+      (m[2] || '').trim(),
+      suffix
+    ].filter(Boolean).join(' ');
+  } else {
+    const line = (lines[0] || '').trim();
+
+    const labelled = /^(?:age|umur)\s*[:：]/i.test(line);
+
+    const val = line
+      .replace(/^(?:age|umur)\s*[:：]\s*/i, '')
+      .trim();
+
+    const normal = ageText(val);
+
+    if (
+      (labelled && (!normal || /^\d+(?:yo|mo|wk|d)$/.test(normal))) ||
+      (!labelled &&
+       /^\d{1,3}\s*[a-z]/i.test(val) &&
+       /^\d+(?:yo|mo|wk|d)$/.test(normal))
+    ) {
+      age = normal;
+      lines.shift();
+    }
+  }
+
+  return {
+    name,
+    age,
+    suffix,
+    extra: lines.join('\n')
+  };
+}
+
+/* WhatsApp output */
+
+function notes(r) {
+  const plan = numberedPlan(r.p);
+
+  const who = [
+    r.name,
+    ageText(r.age)
+  ].filter(Boolean).join(', ');
+
+  return (
+    (who ? ' ' + who : '') +
+    (r.suffix ? ' ' + r.suffix : '') +
+    (r.extra ? '\n' + r.extra : '') +
+    (r.d ? '\nDx: ' + r.d : '') +
+    (plan ? '\nPlan:\n' + plan : '')
+  );
+}
+
+function output({date, time, spec, items}) {
+  if (!date || !time) return '';
+
+  const [year, month, day] = date.split('-');
+
+  const person = spec.trim();
+  const colour = specialist(person)?.[1] || '🟢';
+
+  const title =
+    colour + '⭕️Admission List ' +
+    day + '/' + month + '/' + year.slice(-2) +
+    ' @ ' + time.replace(':', '') +
+    'H⭕️' + colour;
+
+  const top = [
+    title,
+    'Specialist on-call:' + (person ? ' ' + person : ''),
+    '',
+    'Total referral: ' + items.length,
+    ''
+  ];
+
+  const sections = [];
+
+  for (const g of groups) {
+    const list = items.filter(r => r.g === g);
+
+    top.push(g + ': ' + list.length);
+
+    sections.push([
+      g + ' (' + list.length + ')',
+      ...list.map(r => emoji(r.n) + notes(r))
+    ].join('\n\n'));
+  }
+
+  return [
+    top.join('\n'),
+    ...sections
+  ].join('\n\n');
+}
+
+function referralCount(n) {
+  return n + (n === 1 ? ' referral' : ' referrals');
+}
+
+function render() {
+  const rawSpec = $('spec').value.trim();
+  const matched = specialist(rawSpec);
+
+  $('roster').selectedIndex = matched
+    ? roster.indexOf(matched)
+    : rawSpec ? -1 : roster.length;
+
+  $('live').textContent = 'Live · ' + referralCount(rows.length);
+  $('count').textContent = rows.length;
+
+  $('stats').replaceChildren();
+  $('caseList').replaceChildren();
+
+  for (const g of groups) {
+    const list = rows.filter(r => r.g === g);
+
+    const tag = document.createElement('span');
+    tag.textContent = g + ': ' + list.length;
+    $('stats').append(tag);
+
+    const box = document.createElement('section');
+    const title = document.createElement('h2');
+
+    title.textContent = g + ' (' + list.length + ')';
+
+    box.append(title);
+
+    for (const r of list) {
+      const article = document.createElement('article');
+      const desc = document.createElement('div');
+      const button = document.createElement('button');
+
+      desc.textContent = '#' + r.n + notes(r);
+
+      button.textContent = 'Edit';
+      button.onclick = () => edit(r);
+
+      article.append(desc, button);
+      box.append(article);
+    }
+
+    $('caseList').append(box);
+  }
+
+  $('preview').value = output({
+    date: $('day').value,
+    time: $('hour').value,
+    spec: $('spec').value,
+    items: rows
+  });
+}
+
+/* Form controls */
+
+$('roster').onchange = () => {
+  $('spec').value = $('roster').value;
   render();
-
-  window.scrollTo(0, 0);
-  notify("New list created");
 };
 
-$("specialist").onchange = () => {
-  $("specialistText").value =
-    $("specialist").value;
-
-  render();
-};
-
-["date", "time", "specialistText"].forEach(id => {
+['day', 'hour', 'spec'].forEach(id => {
   $(id).oninput = render;
 });
 
-$("now").onclick = () => {
+$('now').onclick = () => {
   setNow();
   render();
 };
 
-function goTo(id) {
-  document.querySelectorAll(".tabs button")
-    .forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.target === id
-      );
-    });
+$('num').oninput = () => {
+  $('num').setCustomValidity('');
+};
 
-  $(id).scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
-}
+$('entry').onsubmit = event => {
+  event.preventDefault();
 
-document.querySelectorAll(".tabs button")
-  .forEach(button => {
-    button.onclick = () => {
-      goTo(button.dataset.target);
-    };
-  });
+  const n = $('num').value.trim();
 
-async function copyOutput() {
-  const preview = $("preview");
+  if (rows.some(r => r !== editing && r.n === n)) {
+    $('num').setCustomValidity(
+      'This referral number is already in use.'
+    );
 
-  if (editing || hasDraft()) {
-    goTo("entry");
-    notify("Save or clear your draft first.");
+    $('num').reportValidity();
     return;
   }
 
-  if (!preview.value) {
-    notify("Please complete the date and time.");
-    return;
+  const row = {
+    n,
+    name: tidyName($('personName').value),
+    age: ageText($('personAge').value),
+    suffix: $('suffix').value.trim(),
+    extra: $('extra').value.trim(),
+    g: $('cat').value,
+    d: $('dx').value.trim(),
+    p: $('plan').value.trim()
+  };
+
+  if (editing) {
+    Object.assign(editing, row);
+  } else {
+    rows.push(row);
   }
 
-  try {
-    await navigator.clipboard.writeText(
-      preview.value
-    );
+  clearEntry();
+  render();
 
-    notify("✓ Copied to clipboard");
-  } catch {
-    goTo("outputPanel");
+  notify('#' + n + ' · ' + row.g + ' · Total ' + rows.length);
+};
 
-    preview.focus();
-    preview.select();
+$('cancel').onclick = clearEntry;
 
-    preview.setSelectionRange(
-      0,
-      preview.value.length
-    );
-
-    try {
-      if (document.execCommand("copy")) {
-        notify("✓ Copied to clipboard");
-        return;
-      }
-    } catch {}
-
-    notify("Long press the selected text and copy.");
+$('remove').onclick = () => {
+  if (
+    editing &&
+    confirm('Remove referral #' + editing.n + '?')
+  ) {
+    rows = rows.filter(r => r !== editing);
+    clearEntry();
+    render();
+    notify('Referral removed.');
   }
-}
+};
 
-$("copy").onclick = copyOutput;
-$("copy2").onclick = copyOutput;
+$('reset').onclick = () => {
+  if (confirm('Clear all referrals and notes?')) {
+    init();
+    window.scrollTo(0, 0);
+  }
+};
 
-/* ADMISSION LIST IMPORTER */
+/* Flexible WhatsApp importer */
 
 function parseTemplate(raw) {
   const data = {
-    date: $("date").value,
-    time: $("time").value,
-    specialist: "",
+    date: $('day').value,
+    time: $('hour').value,
+    specialist: '',
     cases: []
   };
 
   const errors = [];
   const warnings = [];
+  const used = new Set();
+  const counts = [];
+  const sections = new Set();
+  const totals = new Set();
+  const ahead = new Map();
+  const firstLines = new Map();
 
-  const seenCategories = new Set();
-  const usedNumbers = new Set();
-  const suppliedCounts = new Map();
+  const clean = s => s
+    .replace(/^[\s*_~\x60>›»]+|[\s*_~\x60]+$/gu, '')
+    .trim();
 
-  let currentCategory = "";
-  let currentCase = null;
-  let field = "notes";
-  let usedFields = new Set();
-  let headerFound = false;
-  let specialistFound = false;
-  let blankLines = 0;
+  const bullet =
+    /^(?:[•●◦▪▫‣⁃·○◆▶✓✔➤➢🔹🔸]\uFE0F?\s*|[-+*–—]\s+)/u;
 
   const lines = raw
-    .replace(/\r\n?/g, "\n")
-    .split("\n");
+    .replace(/\r\n?/g, '\n')
+    .replace(/[\u200B-\u200F\u2060\uFEFF]/g, '')
+    .split('\n')
+    .map((v, i) => ({
+      line: i + 1,
+      text: v.replace(/^(?:\s*[>›»])+\s*/, '').trim(),
+      quoted: /^[\s*_~\x60]*[>›»]/u.test(v)
+    }))
+    .filter(x => x.text && !/^[-=_•—─]{3,}$/.test(x.text));
 
-  const categoryPattern =
-    /^(Primary|Peri|Pending|Discharge|AOR\s+Discharge)\s*(?:\(\s*(\d*)\s*\)|:)?$/i;
+  const keycap =
+    /^((?:\d\uFE0F?\u20E3\s*|🔟\s*)+|#\s*\d+|(?:case|ref(?:erral)?|no)\.?\s*[:#-]?\s*\d+)\s*[.):\-]?\s*(.*)$/iu;
 
-  const summaryPattern =
-    /^(Total referrals?|Primary|Peri|Pending|Discharge|AOR\s+Discharge)\s*:\s*(\d*)$/i;
+  const numbered =
+    /^(?:\(?(\d{1,6})\s*(?:[.)\]:](?!\d)|[-–—]\s*|$)|\[(\d{1,6})\])\s*(.*)$/;
 
-  const onlyColonHeadings = !raw
-    .split("\n")
-    .some(line =>
-      /^(Primary|Peri|Pending|Discharge|AOR Discharge)\s*(?:\(|$)/i
-        .test(line.trim().replace(/\*/g, ""))
-    );
+  const fieldRE =
+    /^(dx|diagnosis|diagnoses|plan|plans|management|mx)\b[*_]*\s*[:：\-–—]?\s*[*_]*\s*(.*)$/i;
 
-  lines.forEach((original, index) => {
-    let text = original.trim();
-    let match;
+  const label = s => s
+    .normalize('NFKC')
+    .replace(/[*_~\x60\uFE0F]/gu, '')
+    .replace(/^[\s>›»•●◦▪▫‣⁃·○◆▶✓✔➤➢🔹🔸🔴🟣🔵🟡⚪🟢⭕⚫🟠🟤📋#=–—-]+/u, '')
+    .replace(/[\s>›»=–—-]+$/u, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
-    const error = message => {
-      errors.push(`Line ${index + 1} — ${message}`);
-    };
+  const aliases = new Map();
 
-    const warn = message => {
-      warnings.push(`Line ${index + 1} — ${message}`);
-    };
+  function alias(group, names) {
+    names.forEach(name => aliases.set(name, group));
+  }
 
-    if (!text) {
-      blankLines++;
-      return;
-    }
+  alias('Primary', [
+    'primary', 'prim', 'primaryadmission',
+    'primaryadmissions'
+  ]);
 
-    const gap = blankLines;
-    blankLines = 0;
+  alias('Peri', [
+    'peri', 'periop', 'perioperative'
+  ]);
 
-    const label = text
-      .replace(/^\*+|\*+$/g, "")
+  alias('Pending', [
+    'pending', 'pend', 'pendingadmission'
+  ]);
+
+  alias('Discharge', [
+    'dc', 'd', 'disch', 'discharge',
+    'discharged', 'discharges'
+  ]);
+
+  alias('AOR Discharge', [
+    'aor', 'aord', 'aordc', 'aordisch',
+    'aordischarge', 'aordischarged',
+    'dcaor', 'dischargeaor', 'daor'
+  ]);
+
+  alias('Total', [
+    'total', 'totalref', 'totalreferral',
+    'totalreferrals', 'totalcases',
+    'totalnoofreferrals'
+  ]);
+
+  function heading(s) {
+    const t = label(s)
+      .replace(/(\d+)\s*(?:cases?|refs?|referrals?)\b/ig, '$1')
+      .replace(/^(?:\d+[.)]|[a-z]\))\s+/i, '')
+      .replace(/[.:;,]+$/, '')
       .trim();
 
-    /* Header recognition */
+    if (t.length > 100) return null;
 
-    if (
-      /^[🔴🟣🔵🟡⚪🟢⭕️\s]*Admission\s+List/iu
-        .test(label)
-    ) {
-      if (headerFound || currentCategory) {
-        error("Duplicate or misplaced header.");
-        return;
+    const m = t.match(
+      /^([a-z][a-z\s./&-]*?)(?:\s*[:=\-–—]?\s*[(\[{]?\s*(\d+|nil|none|zero)?\s*[)\]}]?)?(?:\s+cases?)?$/i
+    );
+
+    if (!m) return null;
+
+    const k = m[1]
+      .toLowerCase()
+      .replace(/[^a-z]/g, '')
+      .replace(/cases?$/, '');
+
+    const g = aliases.get(k);
+
+    if (!g || (k === 'd' && !m[2] && !/[:(>]/.test(s))) {
+      return null;
+    }
+
+    return [
+      s,
+      g,
+      m[2] === undefined ? '' :
+      /^\d+$/.test(m[2]) ? m[2] : '0'
+    ];
+  }
+
+  for (const x of lines) {
+    const m = heading(x.text);
+
+    if (m) {
+      ahead.set(m[1], (ahead.get(m[1]) || 0) + 1);
+    }
+  }
+
+  let group = '';
+  let row = null;
+  let field = 'notes';
+  let last = 0;
+  let fields = new Set();
+  let header = false;
+  let special = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    const {line, text, quoted} = lines[i];
+
+    const warn = s => warnings.push('Line ' + line + ' — ' + s);
+    const err = s => errors.push('Line ' + line + ' — ' + s);
+
+    const next = lines[i + 1]?.text || '';
+
+    const stripped = label(text)
+      .replace(/[\p{Extended_Pictographic}\s\uFE0F]+$/gu, '');
+
+    let m;
+    let s = text;
+
+    if (/^admissions?\s*(?:list|handover)\b/i.test(stripped)) {
+      if (header || group) {
+        err('Repeated or misplaced title.');
+        continue;
       }
 
-      headerFound = true;
+      header = true;
 
-      const body = label
-        .replace(
-          /^[🔴🟣🔵🟡⚪🟢⭕️\s]*Admission\s+List/iu,
-          ""
-        )
-        .replace(
-          /[🔴🟣🔵🟡⚪🟢⭕️\s]+$/u,
-          ""
-        )
-        .trim();
+      const body = clean(
+        stripped.replace(/^admissions?\s*(?:list|handover)\b/i, '')
+      );
 
       if (
         !body ||
-        /^DD\/MM\/YY(?:YY)?\s*@\s*HH:?MMH?$/i
-          .test(body)
+        /^DD\/MM\/YY(?:YY)?\s*@\s*HH:?MMH?$/i.test(body)
       ) {
-        warn("Using the current date and time.");
-        return;
+        warn('Using the date and time on the pad.');
+        continue;
       }
 
-      match = body.match(
-        /^(\d{1,2})\/(\d{1,2})\/(\d{2}|20\d{2})\s*@\s*(\d{2}):?(\d{2})H?$/i
+      m = body.match(
+        /^(.*?)\s*(\d{1,2})[\/.-](\d{1,2})[\/.-](20\d\d|\d\d)\s*(?:@|at|\s)\s*(\d{1,2})[:.]?(\d\d)\s*(?:h|hrs?)?$/i
       );
 
-      if (!match) {
-        error("Expected DD/MM/YY @ HHMMH.");
-        return;
+      if (!m) {
+        if (!/\d/.test(body)) {
+          data.specialist = clean(
+            body.replace(/^[:\s-]+/, '')
+          );
+
+          warn('Title has no date or time. Check the pad.');
+          continue;
+        }
+
+        err('Check the date and time in the title.');
+        continue;
       }
 
-      const [, dd, mm, yy, hh, min] = match;
+      const [, name, dd, mm, yy, hh, min] = m;
 
       const date =
-        "20" + yy.slice(-2) +
-        "-" + mm.padStart(2, "0") +
-        "-" + dd.padStart(2, "0");
+        '20' + yy.slice(-2) + '-' +
+        mm.padStart(2, '0') + '-' +
+        dd.padStart(2, '0');
 
-      const test = new Date(date + "T00:00Z");
+      const test = new Date(date + 'T00:00Z');
 
       if (
-        isNaN(test.getTime()) ||
+        isNaN(+test) ||
         test.toISOString().slice(0, 10) !== date ||
-        Number(hh) > 23 ||
-        Number(min) > 59
+        +hh > 23 ||
+        +min > 59
       ) {
-        error("Invalid date or time.");
-        return;
+        err('Invalid date or time.');
+        continue;
       }
 
       data.date = date;
-      data.time = hh + ":" + min;
+      data.time = hh.padStart(2, '0') + ':' + min;
 
-      return;
-    }
-
-    /* Specialist recognition */
-
-    match = label.match(
-      /^Specialist\s+on[- ]?call\s*:\s*(.*)$/i
-    );
-
-    if (match) {
-      if (specialistFound || currentCategory) {
-        error("Duplicate or misplaced specialist.");
-        return;
-      }
-
-      specialistFound = true;
-      data.specialist = match[1].trim();
-
-      return;
-    }
-
-    /* Summary counts */
-
-    match = label.match(summaryPattern);
-
-    if (!currentCategory && match) {
-      const isBlankHeading =
-        onlyColonHeadings &&
-        !match[2] &&
-        !/^Total/i.test(match[1]);
-
-      if (!isBlankHeading) {
-        const key = match[1]
-          .toLowerCase()
-          .replace(/referrals$/, "referral")
-          .replace(/\s+/g, " ");
-
-        if (suppliedCounts.has(key)) {
-          error("Duplicate summary.");
-          return;
-        }
-
-        suppliedCounts.set(key, {
-          value:match[2],
-          line:index + 1
-        });
-
-        return;
-      }
-    }
-
-    /* Category headings */
-
-    match = label.match(categoryPattern);
-
-    if (match) {
-      const category = categories.find(
-        item =>
-          item.toLowerCase() ===
-          match[1].toLowerCase().replace(/\s+/g, " ")
+      const titleName = clean(
+        name.replace(/^[\s:|–-]+|[\s:|–-]+$/g, '')
       );
 
-      if (seenCategories.has(category)) {
-        if (currentCase && match[2] === undefined) {
-          warn("Repeated heading treated as a note.");
-        } else {
-          error("Duplicate category heading.");
-          return;
-        }
-      } else {
-        currentCategory = category;
-        currentCase = null;
-        seenCategories.add(category);
-
-        if (match[2] !== undefined) {
-          suppliedCounts.set(
-            category.toLowerCase() + "#",
-            {
-              value:match[2],
-              line:index + 1
-            }
-          );
-        }
-
-        return;
+      if (
+        titleName &&
+        data.specialist &&
+        nameKey(titleName) !== nameKey(data.specialist)
+      ) {
+        err('Conflicting specialists.');
+      } else if (titleName) {
+        data.specialist = titleName;
       }
+
+      continue;
     }
 
-    if (!currentCategory) {
-      error("Unrecognised line before category.");
-      return;
-    }
-
-    /* Referral numbers */
-
-    match = text.match(
-      /^((?:\d\uFE0F?\u20E3|🔟)+|#\d+|\d+(?=$))\s*(.*)$/u
+    m = clean(text).match(
+      /^specialist\s+on[- ]?call\s*[*_]*\s*[:：-]\s*(.*)$/i
     );
 
-    if (match) {
-      const number = match[1]
-        .replace(/🔟/g, "10")
-        .replace(/\D/g, "");
-
-      if (!/^[1-9]\d{0,5}$/.test(number)) {
-        error("Invalid referral number.");
-        return;
+    if (m) {
+      if (special || group) {
+        err('Repeated or misplaced specialist.');
+        continue;
       }
 
-      if (usedNumbers.has(number)) {
-        error("Duplicate referral #" + number);
-        return;
+      special = true;
+
+      const name = clean(m[1]);
+
+      if (
+        name &&
+        data.specialist &&
+        nameKey(name) !== nameKey(data.specialist)
+      ) {
+        err('Conflicting specialists.');
+      } else if (name) {
+        data.specialist = name;
       }
 
-      if (currentCase && /^\d+$/.test(text)) {
-        warn("Interpreted as a new referral.");
+      continue;
+    }
+
+    m = row &&
+        field === 'plan' &&
+        !quoted &&
+        (numbered.test(text) || bullet.test(text)) &&
+        !/\(\s*\d+\s*\)\s*[*_]*$/.test(text)
+      ? null
+      : heading(text);
+
+    if (m) {
+      const g = m[1];
+      const count = m[2];
+
+      ahead.set(g, (ahead.get(g) || 1) - 1);
+
+      const plain =
+        count === '' && !/[:：()\[\]]/.test(text);
+
+      const summary = !group && (
+        g === 'Total' ||
+        (ahead.get(g) > 0 && !!heading(next)) ||
+        (
+          count !== '' &&
+          /[:：]/.test(text) &&
+          (!next || heading(next))
+        )
+      );
+
+      if (summary) {
+        if (totals.has(g)) {
+          warn('Repeated count for ' + g + '. Recalculated.');
+        }
+
+        totals.add(g);
+
+        if (count !== '') {
+          counts.push({g, count: +count, line});
+        }
+
+        continue;
       }
 
-      usedNumbers.add(number);
+      if (g === 'Total') {
+        err('Unexpected total inside referrals.');
+        continue;
+      }
 
-      currentCase = {
+      if (
+        row &&
+        plain &&
+        !quoted &&
+        (
+          bullet.test(text) ||
+          sections.has(g) ||
+          ahead.get(g) > 0 ||
+          !next ||
+          (
+            !keycap.test(next) &&
+            !numbered.test(next) &&
+            !bullet.test(next)
+          )
+        )
+      ) {
+        warn('Kept as text for the current referral.');
+      } else {
+        if (sections.has(g)) {
+          warn('Combined another ' + g + ' section.');
+        }
+
+        group = g;
+        sections.add(g);
+        row = null;
+
+        if (count !== '') {
+          counts.push({g, count: +count, line});
+        }
+
+        continue;
+      }
+    }
+
+    if (!group) {
+      err('Expected a category before this line.');
+      continue;
+    }
+
+    const bare = s.replace(bullet, '');
+    const hard = clean(bare).match(keycap);
+    const num = clean(bare).match(numbered);
+    const dot = bullet.test(s);
+
+    const nextField = clean(
+      next.replace(bullet, '')
+    ).match(fieldRE);
+
+    const startDx =
+      nextField && /^(dx|diagnos)/i.test(nextField[1]);
+
+    const startsField = fieldRE.test(clean(bare));
+
+    const age =
+      /\b\d{1,3}\s*(?:yo|y\/o|yrs?|years? old)\b/i.test(bare);
+
+    const inField = row && field !== 'notes';
+
+    const implied =
+      !row && !hard && !num && !dot &&
+      (startsField || nextField);
+
+    const newBlock = implied || (
+      !!(num || dot) &&
+      (
+        !row ||
+        (!inField && !startsField) ||
+        (
+          inField &&
+          !startsField &&
+          (
+            startDx ||
+            age ||
+            (nextField && field === 'plan' && line > last + 1)
+          )
+        )
+      )
+    );
+
+    if (hard || newBlock) {
+      const number = hard
+        ? hard[1].replace(/🔟/g, '10').replace(/\D/g, '')
+        : num ? (num[1] || num[2]) : '';
+
+      if (
+        number &&
+        (!/^[1-9]\d{0,5}$/.test(number) || used.has(number))
+      ) {
+        err('Duplicate or invalid referral #' + number + '.');
+        continue;
+      }
+
+      if (number) used.add(number);
+
+      if (!hard && inField) {
+        warn('Interpreted as a new referral. Check the preview.');
+      }
+
+      row = {
         number,
-        category:currentCategory,
-        notes:"",
-        dx:"",
-        plan:""
+        category: group,
+        notes: '',
+        dx: '',
+        plan: ''
       };
 
-      data.cases.push(currentCase);
+      firstLines.set(row, line);
+      data.cases.push(row);
 
-      field = "notes";
-      usedFields = new Set();
+      fields = new Set();
+      field = 'notes';
+      last = line;
 
-      text = match[2].trim();
+      s = hard ? hard[2] : num ? num[3] : bare;
 
-      if (!text) return;
+      if (!s) continue;
     }
 
-    if (!currentCase) {
-      error("A referral number is required.");
-      return;
+    if (!row) {
+      err('Start a referral with an emoji, number or bullet.');
+      continue;
     }
 
-    /* Dx and Plan fields */
+    m = clean(s.replace(bullet, '')).match(fieldRE);
 
-    match = text.match(
-      /^(Dx|Plan)(?:\s*:\s*|\s+|$)(.*)$/i
-    );
+    if (m) {
+      field = /^(dx|diagnos)/i.test(m[1]) ? 'dx' : 'plan';
 
-    if (match) {
-      field = match[1].toLowerCase();
+      if (fields.has(field)) {
+        warn('Repeated ' + field + '. Check for a missing referral.');
 
-      if (usedFields.has(field)) {
-        error("Duplicate " + match[1] + " label.");
-        return;
+        row[field] += '\n' + s;
+        last = line;
+        continue;
       }
 
-      usedFields.add(field);
-      currentCase[field] = match[2];
-
-      return;
+      fields.add(field);
+      row[field] = m[2];
+      last = line;
+      continue;
     }
 
-    if (
-      /^(?:\D+\(\d+\)|Total referral.*|#\S+.*)$/i
-        .test(text)
-    ) {
-      error("Unrecognised heading or referral.");
-      return;
+    if (/^#\S+|^[^:]+\(\d+\)\s*$/.test(s)) {
+      warn('Check this line. Kept with the current referral.');
     }
 
-    if (
-      field === "notes" ||
-      gap ||
-      /^[A-Za-z ]+\s*:/.test(text)
-    ) {
-      warn(
-        "Review notes for referral #" +
-        currentCase.number
+    if (row[field] && line > last + 1 && (num || dot) && inField) {
+      warn('Kept under ' + field + '. Check the referral boundary.');
+    }
+
+    if (!hard && !newBlock && field === 'notes' && row.notes) {
+      warn('Kept as a continuation of the current referral.');
+    }
+
+    row[field] += (
+      row[field] ? '\n'.repeat(Math.max(1, line - last)) : ''
+    ) + s;
+
+    last = line;
+  }
+
+  let nextID = 1;
+
+  for (const item of data.cases) {
+    if (!item.number) {
+      while (used.has(String(nextID))) nextID++;
+
+      item.number = String(nextID++);
+      used.add(item.number);
+
+      warnings.push(
+        'Line ' + firstLines.get(item) +
+        ' — Unnumbered referral assigned #' +
+        item.number + '. Verify before applying.'
       );
     }
+  }
 
-    currentCase[field] +=
-      (currentCase[field]
-        ? "\n".repeat(gap + 1)
-        : "") +
-      (currentCase[field]
-        ? original.trimEnd()
-        : text);
-  });
+  if (
+    !sections.size &&
+    !(
+      totals.size === 6 &&
+      counts.length === 6 &&
+      counts.every(x => x.count === 0)
+    )
+  ) {
+    errors.push('No referral sections found.');
+  }
 
-  /* Validation and reconciliation */
-
-  if (!headerFound) {
-    warnings.push(
-      "No header found. Using current date and time."
-    );
+  if (!data.cases.length && counts.some(x => x.count > 0)) {
+    errors.push('Non-zero counts but no referrals found.');
   }
 
   if (!data.date || !data.time) {
-    errors.push("Date and time are required.");
+    errors.push('Please set the date and time.');
   }
 
-  const missing = categories.filter(
-    category => !seenCategories.has(category)
+  if (!header) {
+    warnings.push('Using the date and time on the pad.');
+  }
+
+  for (const {g, count, line} of counts) {
+    const actual = g === 'Total'
+      ? data.cases.length
+      : data.cases.filter(x => x.category === g).length;
+
+    if (count !== actual) {
+      const target =
+        g !== 'Total' && !sections.has(g) && count > 0
+          ? errors
+          : warnings;
+
+      target.push(
+        'Line ' + line + ' — ' +
+        g + ' shows ' + count +
+        ', found ' + actual + '. Check before applying.'
+      );
+    }
+  }
+
+  const missing = groups.filter(
+    g => !sections.has(g) && !totals.has(g)
   );
 
   if (missing.length) {
-    errors.push(
-      "Missing categories: " + missing.join(", ")
-    );
+    warnings.push('Assumed zero for ' + missing.join(', ') + '.');
   }
 
-  suppliedCounts.forEach(({value, line}, key) => {
-    const actual =
-      key === "total referral"
-        ? data.cases.length
-        : data.cases.filter(item =>
-            item.category.toLowerCase() ===
-            key.replace("#", "")
-          ).length;
-
-    if (value !== "" && Number(value) !== actual) {
-      warnings.push(
-        `Line ${line} — Count ${value} recalculated to ${actual}.`
-      );
+  return {
+    errors,
+    warnings,
+    data: {
+      date: data.date,
+      time: data.time,
+      spec: data.specialist,
+      items: data.cases.map(item => ({
+        n: item.number,
+        g: item.category,
+        ...splitDetails(item.notes),
+        d: item.dx,
+        p: item.plan
+      }))
     }
-  });
-
-  return {data, errors, warnings};
+  };
 }
+
+/* Import actions */
 
 function invalidateImport() {
   pendingImport = null;
-
-  $("issues").textContent = "";
-  $("importPreview").value = "";
-  $("importPreview").hidden = true;
-  $("applyImport").hidden = true;
+  $('apply').hidden = true;
+  $('sample').hidden = true;
+  $('sample').value = '';
+  $('issues').textContent = '';
 }
 
-$("openImport").onclick = () => {
-  $("importDialog").showModal();
-  $("paste").focus();
+$('openImport').onclick = () => {
+  $('importer').showModal();
+  $('paste').focus();
 };
 
-$("closeImport").onclick = () => {
-  $("importDialog").close();
+$('dismiss').onclick = () => {
+  $('importer').close();
 };
 
-$("importDialog").onclose = () => {
-  $("paste").value = "";
+$('importer').onclose = () => {
   invalidateImport();
+  $('paste').value = '';
 };
 
-$("paste").oninput = invalidateImport;
+$('paste').oninput = invalidateImport;
 
-$("clearPaste").onclick = () => {
-  $("paste").value = "";
+$('wipe').onclick = () => {
+  $('paste').value = '';
   invalidateImport();
-  $("paste").focus();
+  $('paste').focus();
 };
 
-$("checkImport").onclick = () => {
+$('inspect').onclick = () => {
   invalidateImport();
 
-  const raw = $("paste").value.trim();
+  const {data, errors, warnings} = parseTemplate(
+    $('paste').value
+  );
 
-  if (!raw) {
-    $("issues").textContent =
-      "Please paste an admission list.";
-    return;
+  $('issues').textContent = (
+    errors.length
+      ? 'Fix these issues before importing.\n' + errors.join('\n')
+      : referralCount(data.items.length) +
+        ' · Review before replacing the list.'
+  ) + (
+    warnings.length ? '\n' + warnings.join('\n') : ''
+  );
+
+  if (!errors.length) {
+    pendingImport = data;
+    $('sample').value = output(data);
+    $('sample').hidden = false;
+    $('apply').hidden = false;
   }
 
-  const result = parseTemplate(raw);
-
-  const {data, errors, warnings} = result;
-
-  const messages = [];
-
-  if (errors.length) {
-    messages.push(
-      "❌ Please correct these errors:",
-      ...errors
-    );
-  } else {
-    messages.push(
-      `✓ ${data.cases.length} referrals detected.`
-    );
-  }
-
-  if (warnings.length) {
-    messages.push(
-      "",
-      "⚠️ Review before importing:",
-      ...warnings
-    );
-  }
-
-  $("issues").textContent = messages.join("\n");
-
-  if (errors.length) return;
-
-  pendingImport = data;
-
-  $("importPreview").value =
-    generateOutput(data);
-
-  $("importPreview").hidden = false;
-  $("applyImport").hidden = false;
+  $('issues').scrollIntoView({block: 'nearest'});
 };
 
-$("applyImport").onclick = () => {
-  if (!pendingImport) return;
+$('apply').onclick = () => {
+  const x = pendingImport;
 
-  const data = pendingImport;
+  if (!x) return;
 
   const approved = confirm(
-    `Replace ${cases.length} existing referrals ` +
-    `and any unsaved draft with ` +
-    `${data.cases.length} imported referrals?`
+    'Replace the current list (' +
+    referralCount(rows.length) +
+    ') and any draft with the imported list (' +
+    referralCount(x.items.length) + ')?'
   );
 
   if (!approved) return;
 
-  cases = data.cases;
-
-  $("date").value = data.date;
-  $("time").value = data.time;
-  $("specialistText").value = data.specialist;
-  $("category").selectedIndex = 0;
+  rows = x.items;
+  $('day').value = x.date;
+  $('hour').value = x.time;
+  $('spec').value = x.spec;
+  $('cat').selectedIndex = 0;
 
   clearEntry();
   render();
 
-  $("importDialog").close();
+  $('importer').close();
 
   window.scrollTo(0, 0);
 
-  notify(
-    `✓ ${cases.length} referrals imported`
-  );
+  notify(referralCount(rows.length) + ' imported.');
 };
 
-/* INITIALISE APPLICATION */
+/* Copy and WhatsApp sharing */
 
-$("paste").value = "";
+function readyPreview() {
+  const preview = $('preview');
 
-setNow();
-applyTheme();
-clearEntry();
-render();
+  if (!preview.value) {
+    window.scrollTo(0, 0);
+    notify('Enter the date and time.');
+    return null;
+  }
 
+  if (
+    editing ||
+    $('personName').value ||
+    $('personAge').value ||
+    $('dx').value ||
+    $('plan').value
+  ) {
+    $('entry').scrollIntoView();
+    notify('Save or clear the draft first.');
+    return null;
+  }
+
+  return preview;
+}
+
+async function copyOutput() {
+  const preview = readyPreview();
+
+  if (!preview) return;
+
+  try {
+    await navigator.clipboard.writeText(preview.value);
+    notify('Text copied.');
+  } catch {
+    $('panel').scrollIntoView();
+
+    preview.focus();
+    preview.select();
+    preview.setSelectionRange(0, preview.value.length);
+
+    try {
+      if (document.execCommand('copy')) {
+        notify('Text copied.');
+        return;
+      }
+    } catch {}
+
+    notify('Press and hold the text, then choose Copy.');
+  }
+}
+
+$('copy').onclick = copyOutput;
+$('copy2').onclick = copyOutput;
+
+function shareText() {
+  const preview = readyPreview();
+
+  if (!preview) return '';
+
+  if (!rows.length) {
+    notify('Add or import a referral before sharing.');
+    return '';
+  }
+
+  return preview.value;
+}
+
+$('sendWA').onclick = () => {
+  const text = shareText();
+
+  if (!text) return;
+
+  try {
+    window.location.assign(
+      'whatsapp://send?text=' + encodeURIComponent(text)
+    );
+  } catch {
+    notify('Could not open WhatsApp. Use Copy instead.');
+  }
+};
+
+$('deviceShare').hidden =
+  typeof navigator.share !== 'function';
+
+$('deviceShare').onclick = async () => {
+  const text = shareText();
+
+  if (!text) return;
+
+  try {
+    await navigator.share({text});
+  } catch (error) {
+    if (error.name !== 'AbortError') {
+      notify('Sharing is unavailable. Use Copy instead.');
+    }
+  }
+};
+
+/* Light and dark mode */
+
+const preference = window.matchMedia(
+  '(prefers-color-scheme: dark)'
+);
+
+let mode = 0;
+
+function paint() {
+  const dark =
+    mode === 2 || (mode === 0 && preference.matches);
+
+  document.documentElement.classList.toggle('dark', dark);
+
+  $('theme').textContent = [
+    '🌓 Auto',
+    '☀️ Light',
+    '🌙 Dark'
+  ][mode];
+
+  $('theme').title = 'Switch theme';
+}
+
+preference.addEventListener('change', paint);
+
+$('theme').onclick = () => {
+  mode = (mode + 1) % 3;
+  paint();
+};
+
+/* Navigation */
+
+const navigation = [
+  ['addTab', 'entry'],
+  ['listTab', 'caseList'],
+  ['view', 'panel']
+];
+
+for (const [button, target] of navigation) {
+  $(button).onclick = () => {
+    document.querySelectorAll('.tabs button').forEach(b => {
+      b.setAttribute('aria-pressed', b.id === button);
+    });
+
+    $(target).scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  };
+}
+
+paint();
+init();
 </script>
 
 </body>
