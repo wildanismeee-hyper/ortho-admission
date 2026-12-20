@@ -9,6 +9,11 @@
 <title>On-Call Pad</title>
 
 <style>
+
+/* ==========================================
+   THEME AND GLOBAL SETTINGS
+========================================== */
+
 * {
   box-sizing: border-box;
 }
@@ -22,8 +27,10 @@
   --muted: #52637a;
   --green: #047857;
   --paper: #efeae2;
+
   --card-radius: 14px;
   --control-radius: 10px;
+
   color-scheme: light;
 }
 
@@ -34,7 +41,9 @@ html.dark {
   --border: #31415a;
   --text: #e6edf7;
   --muted: #aec0d9;
+  --green: #047857;
   --paper: #091820;
+
   color-scheme: dark;
 }
 
@@ -44,10 +53,14 @@ body {
   padding: 12px 14px 36px;
   background: var(--bg);
   color: var(--text);
-  font: 14px/1.45 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont,
+        "Segoe UI", system-ui, sans-serif;
 }
 
-button, input, textarea, select {
+button,
+input,
+textarea,
+select {
   font: inherit;
   color: var(--text);
   background: var(--surface);
@@ -57,9 +70,12 @@ button, input, textarea, select {
   background-clip: padding-box;
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
   display: block;
   width: 100%;
+  max-width: 100%;
   padding: 10px;
   margin-top: 5px;
   min-height: 46px;
@@ -70,12 +86,23 @@ input, select, textarea {
 
 select {
   padding-right: 32px;
+
   background-image:
-    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
-    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    linear-gradient(
+      45deg,
+      transparent 50%,
+      var(--muted) 50%
+    ),
+    linear-gradient(
+      135deg,
+      var(--muted) 50%,
+      transparent 50%
+    );
+
   background-position:
     calc(100% - 17px) 52%,
     calc(100% - 12px) 52%;
+
   background-size: 5px 5px;
   background-repeat: no-repeat;
 }
@@ -93,6 +120,9 @@ button {
   font-weight: 650;
   background: var(--alt);
   touch-action: manipulation;
+  transition:
+    background-color .15s,
+    transform .1s;
 }
 
 button:active {
@@ -122,14 +152,24 @@ button.main:hover {
   display: none !important;
 }
 
-header, section, form, dialog, #panel {
+/* ==========================================
+   HEADER AND PANELS
+========================================== */
+
+header,
+section,
+form,
+dialog,
+#panel {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--card-radius);
   color: var(--text);
 }
 
-header, section, form {
+header,
+section,
+form {
   padding: 13px;
   margin-bottom: 12px;
 }
@@ -145,7 +185,12 @@ header {
   gap: 8px;
 }
 
-.brand, .meta, .actions, .line, .tabs, .sendActions {
+.brand,
+.meta,
+.actions,
+.line,
+.tabs,
+.sendActions {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -213,7 +258,8 @@ p {
   min-width: 73px;
 }
 
-#openImport, #inspect {
+#openImport,
+#inspect {
   background: #4f46e5;
   color: white;
   border-color: transparent;
@@ -235,6 +281,10 @@ p {
   color: #991b1b;
 }
 
+/* ==========================================
+   LIVE REFERRAL COUNTS
+========================================== */
+
 #total {
   display: flex;
   align-items: center;
@@ -243,7 +293,8 @@ p {
   padding: 11px 13px;
 }
 
-#total .line, #stats span {
+#total .line,
+#stats span {
   border-radius: 99px;
   font-size: 12px;
   font-weight: 700;
@@ -254,6 +305,10 @@ p {
 #total .line {
   background: var(--text);
   color: var(--surface);
+}
+
+#count {
+  font-size: 13px;
 }
 
 #stats {
@@ -294,6 +349,10 @@ p {
   color: #ffa5bb;
 }
 
+/* ==========================================
+   NAVIGATION
+========================================== */
+
 .tabs {
   background: var(--border);
   border-radius: 13px;
@@ -315,6 +374,10 @@ p {
   color: var(--text);
   box-shadow: 0 1px 3px #0002;
 }
+
+/* ==========================================
+   REFERRAL FORM
+========================================== */
 
 .grid {
   display: grid;
@@ -339,11 +402,13 @@ label {
   justify-content: space-between;
 }
 
-form, main section {
+form,
+main section {
   overflow: hidden;
 }
 
-form h2, main h2 {
+form h2,
+main h2 {
   background: var(--alt);
   padding: 11px 13px;
   font-size: 14px;
@@ -377,6 +442,10 @@ article button {
   flex-shrink: 0;
 }
 
+/* ==========================================
+   WHATSAPP OUTPUT
+========================================== */
+
 #panel {
   background: var(--paper);
   padding: 14px;
@@ -402,7 +471,9 @@ article button {
   border: 0;
 }
 
-#preview, #sample, #paste {
+#preview,
+#sample,
+#paste {
   background: var(--surface);
   font: 13px/1.55 ui-monospace, Menlo, monospace;
   color: var(--text);
@@ -418,6 +489,7 @@ article button {
 .sendActions {
   margin-top: 12px;
   align-items: stretch;
+  gap: 8px;
 }
 
 .sendActions button {
@@ -430,6 +502,17 @@ article button {
   align-items: center;
   justify-content: center;
   gap: 7px;
+  background: #047857;
+  color: white;
+  border-color: transparent;
+}
+
+#sendWA:hover {
+  background: #05664e;
+}
+
+#sendWA svg {
+  flex: none;
 }
 
 #panel p {
@@ -437,6 +520,10 @@ article button {
   font-size: 13px;
   margin-bottom: 0;
 }
+
+/* ==========================================
+   IMPORT DIALOG
+========================================== */
 
 dialog {
   width: min(94vw, 520px);
@@ -471,6 +558,10 @@ dialog textarea {
   width: 100%;
 }
 
+/* ==========================================
+   NOTIFICATIONS
+========================================== */
+
 #notice {
   position: fixed;
   bottom: 15px;
@@ -489,16 +580,60 @@ dialog textarea {
   display: none;
 }
 
-#entry, #panel, main {
+#entry,
+#panel,
+main {
   scroll-margin-top: 150px;
 }
 
-textarea, dialog, #issues {
+/* ==========================================
+   ROUNDED SCROLLBARS
+========================================== */
+
+textarea,
+dialog,
+#issues {
   scrollbar-width: thin;
   scrollbar-color: var(--muted) transparent;
 }
 
+@supports selector(::-webkit-scrollbar) {
+
+  dialog,
+  textarea,
+  #issues {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+
+  :is(dialog, textarea, #issues)::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  :is(dialog, textarea, #issues)::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: 10px;
+  }
+
+  :is(dialog, textarea, #issues)::-webkit-scrollbar-thumb {
+    background: var(--muted);
+    border: 3px solid transparent;
+    border-radius: 10px;
+    background-clip: padding-box;
+  }
+
+  :is(dialog, textarea, #issues)::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+/* ==========================================
+   DESKTOP LAYOUT
+========================================== */
+
 @media(min-width:1024px) {
+
   .grid {
     grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
     gap: 16px;
@@ -515,13 +650,19 @@ textarea, dialog, #issues {
   }
 }
 
+/* ==========================================
+   MOBILE LAYOUT
+========================================== */
+
 @media(max-width:800px) {
+
   header {
     position: relative;
     padding: 10px;
   }
 
-  .actions, .meta {
+  .actions,
+  .meta {
     width: 100%;
   }
 
@@ -552,7 +693,9 @@ textarea, dialog, #issues {
     z-index: 3;
   }
 
-  #entry, #panel, main {
+  #entry,
+  #panel,
+  main {
     scroll-margin-top: 58px;
   }
 
@@ -562,6 +705,7 @@ textarea, dialog, #issues {
 }
 
 @media(max-width:425px) {
+
   .brand {
     min-height: 42px;
     padding-right: 60px;
@@ -575,6 +719,7 @@ textarea, dialog, #issues {
 }
 
 @media(max-width:370px) {
+
   .actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -582,6 +727,7 @@ textarea, dialog, #issues {
 }
 
 @media(max-width:355px) {
+
   body {
     padding-inline: 7px;
   }
@@ -599,15 +745,33 @@ textarea, dialog, #issues {
     font-size: 13px;
     padding-inline: 6px;
   }
+
+  #sendWA {
+    gap: 4px;
+  }
 }
+
+@media(forced-colors:active) {
+  select {
+    appearance: auto;
+    background-image: none;
+  }
+}
+
 </style>
 </head>
 
 <body autocomplete="off" spellcheck="false">
 
+<!-- ==========================================
+     HEADER
+=========================================== -->
+
 <header>
+
   <div class="brand">
     <div class="logo">🏥</div>
+
     <h1>
       On-Call Pad
       <small>Admission List</small>
@@ -616,36 +780,79 @@ textarea, dialog, #issues {
 
   <div class="meta">
     <input type="date" id="day" aria-label="Date" required>
+
     <span>@</span>
+
     <input type="time" id="hour" aria-label="Time" required>
+
     <button id="now">Now</button>
   </div>
 
   <div class="actions">
-    <button id="theme">🌓 Auto</button>
-    <button id="openImport">📋 Paste template</button>
-    <button id="copy">Copy</button>
-    <button id="reset">Reset</button>
+
+    <button id="theme">
+      🌓 Auto
+    </button>
+
+    <button id="openImport">
+      📋 Paste template
+    </button>
+
+    <button id="copy">
+      Copy
+    </button>
+
+    <button id="reset">
+      Reset
+    </button>
+
   </div>
+
 </header>
 
+<!-- ==========================================
+     REFERRAL COUNTS
+=========================================== -->
+
 <section id="total">
+
   <div class="line">
     <b>Total referrals</b>
     <strong id="count">0</strong>
   </div>
+
   <div id="stats"></div>
+
 </section>
 
+<!-- ==========================================
+     NAVIGATION
+=========================================== -->
+
 <div class="tabs">
-  <button id="addTab" aria-pressed="true">+ Referral</button>
-  <button id="listTab" aria-pressed="false">List</button>
-  <button id="view" aria-pressed="false">💬 Output</button>
+
+  <button id="addTab" aria-pressed="true">
+    + Referral
+  </button>
+
+  <button id="listTab" aria-pressed="false">
+    List
+  </button>
+
+  <button id="view" aria-pressed="false">
+    💬 Output
+  </button>
+
 </div>
 
 <div class="grid">
+
   <div>
+
+    <!-- SPECIALIST SELECTION -->
+
     <section>
+
       <label>
         Specialist on-call
         <select id="roster"></select>
@@ -653,47 +860,73 @@ textarea, dialog, #issues {
 
       <label>
         On-call name or code
-        <input id="spec" placeholder="Enter manually" autocomplete="off">
+
+        <input
+          id="spec"
+          placeholder="Enter manually"
+          autocomplete="off">
       </label>
+
     </section>
 
+    <!-- REFERRAL FORM -->
+
     <form id="entry" autocomplete="off">
+
       <h2 id="heading">Add referral</h2>
 
       <p>
-        Use initials or an alias. Leave out identifying details.
-        Entries are cleared when this page is reloaded or closed.
+        Use initials or an alias. Leave out IDs and identifying
+        details. Reloading or closing this page clears all entries.
       </p>
 
       <div class="line">
+
         <label style="flex:.65">
           Referral no.
-          <input id="num" inputmode="numeric"
-                 pattern="[1-9][0-9]{0,5}" required>
+
+          <input
+            id="num"
+            inputmode="numeric"
+            pattern="[1-9][0-9]{0,5}"
+            required>
         </label>
 
         <label>
           Category
           <select id="cat"></select>
         </label>
+
       </div>
 
       <div class="line">
+
         <label style="flex:1.7">
           Name
-          <input id="personName" placeholder="Initials or alias"
-                 autocomplete="off" autocorrect="off">
+
+          <input
+            id="personName"
+            placeholder="Initials or alias"
+            autocomplete="off"
+            autocorrect="off">
         </label>
 
         <label>
           Age (optional)
-          <input id="personAge" placeholder="25 / 6mo"
-                 autocomplete="off" autocorrect="off">
+
+          <input
+            id="personAge"
+            placeholder="25 / 6mo"
+            aria-describedby="ageHelp"
+            autocomplete="off"
+            autocorrect="off">
         </label>
+
       </div>
 
-      <small>
-        Leave blank if unknown. Examples include 25, 6mo, 2wk and 3d.
+      <small id="ageHelp">
+        Leave blank if unknown. Examples include 25, 6mo,
+        2wk and 3d.
       </small>
 
       <label id="suffixBox" hidden>
@@ -708,14 +941,20 @@ textarea, dialog, #issues {
 
       <label>
         Dx (optional)
-        <textarea id="dx" rows="3"
-                  placeholder="Enter diagnosis"></textarea>
+
+        <textarea
+          id="dx"
+          rows="3"
+          placeholder="Enter diagnosis"></textarea>
       </label>
 
       <label>
         Plan (optional)
-        <textarea id="plan" rows="4"
-                  placeholder="Enter one action per line"></textarea>
+
+        <textarea
+          id="plan"
+          rows="4"
+          placeholder="Enter one action per line"></textarea>
       </label>
 
       <small>
@@ -723,52 +962,109 @@ textarea, dialog, #issues {
       </small>
 
       <div class="line" style="margin-top:15px">
-        <button type="button" id="cancel" hidden>Cancel</button>
-        <button type="submit" class="main" id="save">+ Add</button>
-        <button type="button" id="remove" hidden>Remove</button>
+
+        <button type="button" id="cancel" hidden>
+          Cancel
+        </button>
+
+        <button type="submit" class="main" id="save">
+          + Add
+        </button>
+
+        <button type="button" id="remove" hidden>
+          Remove
+        </button>
+
       </div>
+
     </form>
 
+    <!-- REFERRAL LIST -->
+
     <main id="caseList"></main>
+
   </div>
 
+  <!-- ==========================================
+       WHATSAPP PREVIEW
+  =========================================== -->
+
   <aside id="panel">
+
     <div class="wh line">
+
       <b>
         WhatsApp Output
         <small id="live">Live</small>
       </b>
+
       <button id="copy2">Copy</button>
+
     </div>
 
-    <textarea readonly id="preview"
-              aria-label="WhatsApp text"></textarea>
+    <textarea
+      readonly
+      id="preview"
+      aria-label="WhatsApp text"></textarea>
 
     <div class="sendActions">
-      <button type="button" class="main" id="sendWA">
-        <svg width="19" height="19" viewBox="0 0 24 24"
-             fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round"
-             stroke-linejoin="round" aria-hidden="true">
+
+      <button
+        type="button"
+        class="main"
+        id="sendWA"
+        aria-describedby="sendHelp">
+
+        <svg
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true">
+
           <path d="M21 3 3 10l7 3 3 8 8-18ZM10 13 21 3"/>
+
         </svg>
+
         Send to WhatsApp
+
       </button>
 
-      <button id="deviceShare" hidden>Share…</button>
+      <button id="deviceShare" hidden>
+        Share…
+      </button>
+
     </div>
 
-    <p>
+    <p id="sendHelp">
       Check for identifying details first. Choose your group
       and tap Send in WhatsApp. If it doesn't open, use Copy.
     </p>
+
   </aside>
+
 </div>
 
-<dialog id="importer">
+<!-- ==========================================
+     IMPORT TEMPLATE DIALOG
+=========================================== -->
+
+<dialog id="importer" aria-labelledby="importTitle">
+
   <div class="line">
-    <h2>Import WhatsApp template</h2>
-    <button id="dismiss">Cancel</button>
+
+    <h2 id="importTitle">
+      Import WhatsApp template
+    </h2>
+
+    <button id="dismiss">
+      Cancel
+    </button>
+
   </div>
 
   <p>
@@ -778,29 +1074,49 @@ textarea, dialog, #issues {
     Check the preview before replacing your list.
   </p>
 
-  <textarea id="paste" rows="8"
-            placeholder="Paste your admission list here…"
-            autocomplete="off"></textarea>
+  <textarea
+    id="paste"
+    rows="8"
+    placeholder="Paste your admission list here…"
+    autocomplete="off"
+    aria-label="Paste template"></textarea>
 
   <div class="line">
-    <button id="wipe">Clear</button>
-    <button id="inspect">Preview import</button>
+
+    <button id="wipe">
+      Clear
+    </button>
+
+    <button id="inspect">
+      Preview import
+    </button>
+
   </div>
 
   <div id="issues" role="status"></div>
 
-  <textarea id="sample" rows="12" readonly hidden
-            aria-label="Import preview"></textarea>
+  <textarea
+    id="sample"
+    rows="12"
+    readonly
+    hidden
+    aria-label="Import preview"></textarea>
 
   <button class="main" id="apply" hidden>
     Replace list
   </button>
+
 </dialog>
 
 <div id="notice" role="status"></div>
 
 <script>
+
 'use strict';
+
+/* ==========================================
+   GLOBAL VARIABLES
+========================================== */
 
 const $ = id => document.getElementById(id);
 
@@ -812,37 +1128,46 @@ const groups = [
   'AOR Discharge'
 ];
 
-/*
-  Replace placeholder labels here if appropriate.
-  Avoid publishing private staff information publicly.
-*/
-
-const roster = [
-  ['Specialist 01', '🔴'],
-  ['Specialist 02', '🔴'],
-  ['Specialist 03', '🔴'],
-  ['Specialist 04', '🟣'],
-  ['Specialist 05', '🟣'],
-  ['Specialist 06', '🟣'],
-  ['Specialist 07', '🔵'],
-  ['Specialist 08', '🔵'],
-  ['Specialist 09', '🟡'],
-  ['Specialist 10', '🟡'],
-  ['Specialist 11', '🟡'],
-  ['Specialist 12', '🟡'],
-  ['Specialist 13', '⚪'],
-  ['Specialist 14', '🟢'],
-  ['Specialist 15', '🟢'],
-  ['Specialist 16', '🟢']
-];
-
 let rows = [];
 let editing = null;
 let pendingImport = null;
 let timer;
 
-groups.forEach(g => {
-  $('cat').add(new Option(g, g));
+/* ==========================================
+   ORIGINAL SPECIALIST ROSTER
+   WELLDONE CENSUS COMPILER COLOUR MAPPING
+========================================== */
+
+const roster = [
+  ['Ms Azua',    '🔴'],
+  ['Mr Anas',    '🔴'],
+  ['Mr Farhan',  '🔴'],
+
+  ['Mr Afif',    '🟣'],
+  ['Ms Nadiah',  '🟣'],
+  ['Mr Su',      '🟣'],
+
+  ['Mr Darul',   '🔵'],
+  ['Mr Tan',     '🔵'],
+
+  ['Ms Bong',    '🟡'],
+  ['Mr Faizal',  '🟡'],
+  ['Mr Fauzan',  '🟡'],
+  ['Mr Mara',    '🟡'],
+
+  ['Prof Nazri', '⚪'],
+
+  ['Mr Nawawi',  '🟢'],
+  ['Mr Aizat',   '🟢'],
+  ['Mr Taufiq',  '🟢']
+];
+
+/* ==========================================
+   INITIALISE DROPDOWNS
+========================================== */
+
+groups.forEach(group => {
+  $('cat').add(new Option(group, group));
 });
 
 roster.forEach(([name]) => {
@@ -851,58 +1176,91 @@ roster.forEach(([name]) => {
 
 $('roster').add(new Option('— None —', ''));
 
-function nameKey(s) {
-  return s.normalize('NFKC')
+/* ==========================================
+   SPECIALIST NAME MATCHING
+========================================== */
+
+function nameKey(value) {
+  return String(value || '')
+    .normalize('NFKC')
     .trim()
     .toLowerCase()
-    .replace(/^(?:(?:mr|ms|miss|mrs|dr|prof|mdm)(?:\.\s*|\s+))+/, '')
+    .replace(
+      /^(?:(?:mr|ms|miss|mrs|dr|prof|mdm)(?:\.\s*|\s+))+/,
+      ''
+    )
     .replace(/[\s.]+/g, '');
 }
 
-function specialist(s) {
-  const key = nameKey(s);
-  return key && roster.find(([name]) => nameKey(name) === key);
+function specialist(value) {
+  const key = nameKey(value);
+
+  return key && roster.find(
+    ([name]) => nameKey(name) === key
+  );
 }
+
+/* ==========================================
+   NOTIFICATIONS
+========================================== */
 
 function notify(message) {
   clearTimeout(timer);
+
   $('notice').textContent = message;
+
   timer = setTimeout(() => {
     $('notice').textContent = '';
   }, 3200);
 }
 
+/* ==========================================
+   DATE AND TIME
+========================================== */
+
 function setNow() {
-  const d = new Date();
+  const date = new Date();
 
   $('day').value = new Date(
-    +d - d.getTimezoneOffset() * 60000
+    +date - date.getTimezoneOffset() * 60000
   ).toISOString().slice(0, 10);
 
-  $('hour').value = d.toTimeString().slice(0, 5);
+  $('hour').value = date.toTimeString().slice(0, 5);
 }
+
+/* ==========================================
+   INITIALISE APPLICATION
+========================================== */
 
 function init() {
   setNow();
+
   rows = [];
   editing = null;
+
   $('spec').value = '';
   $('cat').selectedIndex = 0;
+
   clearEntry();
   render();
 }
+
+/* ==========================================
+   CLEAR FORM
+========================================== */
 
 function clearEntry() {
   editing = null;
 
   $('cancel').hidden = true;
   $('remove').hidden = true;
+
   $('save').textContent = '+ Add';
   $('heading').textContent = 'Add referral';
 
   $('num').value = Math.max(
     0,
-    ...rows.map(r => Number(r.n))
+    ...rows.map(row => Number(row.n))
   ) + 1;
 
   $('suffixBox').hidden = true;
@@ -915,48 +1273,73 @@ function clearEntry() {
     'extra',
     'dx',
     'plan'
-  ].forEach(id => $(id).value = '');
+  ].forEach(id => {
+    $(id).value = '';
+  });
 
   $('num').setCustomValidity('');
 }
 
-function edit(r) {
-  editing = r;
+/* ==========================================
+   EDIT REFERRAL
+========================================== */
+
+function edit(row) {
+  editing = row;
 
   $('cancel').hidden = false;
   $('remove').hidden = false;
-  $('heading').textContent = 'Edit #' + r.n;
+
+  $('heading').textContent = 'Edit #' + row.n;
   $('save').textContent = 'Save';
 
-  $('num').value = r.n;
-  $('cat').value = r.g;
-  $('personName').value = r.name || '';
-  $('personAge').value = (r.age || '').replace(/^(\d+)yo$/, '$1');
+  $('num').value = row.n;
+  $('cat').value = row.g;
 
-  $('suffix').value = r.suffix || '';
-  $('extra').value = r.extra || '';
+  $('personName').value = row.name || '';
 
-  $('suffixBox').hidden = !r.suffix;
-  $('extraBox').hidden = !r.extra;
+  $('personAge').value = (row.age || '')
+    .replace(/^(\d+)yo$/, '$1');
 
-  $('dx').value = r.d || '';
-  $('plan').value = r.p || '';
+  $('suffix').value = row.suffix || '';
+  $('extra').value = row.extra || '';
+
+  $('suffixBox').hidden = !row.suffix;
+  $('extraBox').hidden = !row.extra;
+
+  $('dx').value = row.d || '';
+  $('plan').value = row.p || '';
 
   $('num').setCustomValidity('');
-  $('entry').scrollIntoView({behavior: 'smooth'});
+
+  $('entry').scrollIntoView({
+    behavior: 'smooth'
+  });
 }
 
-function emoji(n) {
-  n = String(n);
+/* ==========================================
+   EMOJI REFERRAL NUMBER CONVERSION
+========================================== */
 
-  return n === '10'
-    ? '🔟'
-    : Array.from(n, c => c + '\uFE0F\u20E3').join('');
+function emoji(number) {
+  const n = String(number);
+
+  if (n === '10') {
+    return '🔟';
+  }
+
+  return Array.from(
+    n,
+    digit => digit + '\uFE0F\u20E3'
+  ).join('');
 }
 
-/* Automatic plan numbering */
+/* ==========================================
+   AUTOMATIC PLAN NUMBERING
+========================================== */
 
 function numberedPlan(raw) {
+
   const bullet =
     /^(?:[•●◦▪▫‣⁃·○◆▶➤➢🔹🔸✓✔]\uFE0F?|[-–—](?!\d)|[+*](?=\s))\s*/u;
 
@@ -966,6 +1349,7 @@ function numberedPlan(raw) {
   const items = [];
 
   for (const line of (raw || '').split(/\r\n?|\n/)) {
+
     let item = line
       .replace(/[\u200B-\u200F\u2060\uFEFF]/g, '')
       .trim();
@@ -977,30 +1361,39 @@ function numberedPlan(raw) {
       .trim();
 
     if (item) {
-      items.push((items.length + 1) + '. ' + item);
+      items.push(
+        (items.length + 1) + '. ' + item
+      );
     }
   }
 
   return items.join('\n');
 }
 
-/* Optional age handling */
+/* ==========================================
+   OPTIONAL AGE HANDLING
+========================================== */
 
 const missingAge =
   /^(?:[-–—?._]+|n\s*\/?\s*a|nil|unknown|unk|not\s+(?:known|stated|given|available|provided|recorded)|tidak\s+diketahui|tiada|tbc|pending|unspecified)?$/i;
 
 function ageText(value) {
-  const a = String(value ?? '').trim();
 
-  if (missingAge.test(a)) return '';
+  const age = String(value ?? '').trim();
 
-  const m = a.match(
+  if (missingAge.test(age)) {
+    return '';
+  }
+
+  const match = age.match(
     /^(\d{1,3})\s*(y(?:\s*\/?\s*o|rs?|ears?(?:\s+old)?)?|tahun|mo(?:s|nths?)?|m|bulan|w(?:ks?|eeks?)?|minggu|d(?:ays?)?|hari)?$/i
   );
 
-  if (!m) return a;
+  if (!match) {
+    return age;
+  }
 
-  const unit = (m[2] || 'y').toLowerCase();
+  const unit = (match[2] || 'y').toLowerCase();
 
   const suffix =
     /^(m(?!inggu)|b)/.test(unit) ? 'mo' :
@@ -1008,14 +1401,22 @@ function ageText(value) {
     /^(d|h)/.test(unit) ? 'd' :
     'yo';
 
-  return String(Number(m[1])) + suffix;
+  return String(Number(match[1])) + suffix;
 }
 
 function tidyName(value) {
-  return value.trim().replace(/[,，\s]+$/, '').trim();
+  return value
+    .trim()
+    .replace(/[,，\s]+$/, '')
+    .trim();
 }
 
+/* ==========================================
+   SEPARATE NAME, AGE AND EXTRA DETAILS
+========================================== */
+
 function splitDetails(value) {
+
   const lines = value.trim().split('\n');
 
   let name = lines.shift()
@@ -1025,16 +1426,24 @@ function splitDetails(value) {
   let age = '';
   let suffix = '';
 
+  // Separate location details before checking age.
+
   const dash = name.search(/[—–]|\s+-{1,}\s+/);
 
   if (dash > 0) {
+
     suffix = name.slice(dash).trim();
     name = name.slice(0, dash).trim();
+
   }
 
-  if (/^[-–—]+$/.test(suffix)) suffix = '';
+  if (/^[-–—]+$/.test(suffix)) {
+    suffix = '';
+  }
 
   name = tidyName(name);
+
+  // Remove missing age placeholders.
 
   const blank = name.match(
     /(?:[,，]\s*|\s*\(\s*|(?:^|\s+)(?:age|umur)\s*[:：]\s*)([^,，()]*)\)?$/i
@@ -1048,39 +1457,57 @@ function splitDetails(value) {
         .trim()
     )
   ) {
-    name = tidyName(name.slice(0, blank.index));
+    name = tidyName(
+      name.slice(0, blank.index)
+    );
   }
 
-  const m = name.match(
+  // Find an explicit age.
+
+  const match = name.match(
     /(?:^|[,，\s(]+)(?:(?:age|umur)\s*[:：]?\s*)?(\d{1,3}\s*(?:y(?:\s*\/?\s*o|rs?|ears?(?:\s+old)?)?|tahun|mo(?:s|nths?)?|m|bulan|w(?:ks?|eeks?)?|minggu|d(?:ays?)?|hari))(?=$|[),\s—–-])\)?(.*)$/i
   ) || name.match(
     /(?:[,，]\s*|\s*\(\s*|(?:^|\s+)(?:age|umur)\s*[:：]\s*)(\d{1,3})\s*\)?$/i
   );
 
-  if (m) {
-    name = tidyName(name.slice(0, m.index));
-    age = ageText(m[1]);
+  if (match) {
+
+    name = tidyName(
+      name.slice(0, match.index)
+    );
+
+    age = ageText(match[1]);
 
     suffix = [
-      (m[2] || '').trim(),
+      (match[2] || '').trim(),
       suffix
     ].filter(Boolean).join(' ');
+
   } else {
+
+    // Age may appear on a separate line.
+
     const line = (lines[0] || '').trim();
 
-    const labelled = /^(?:age|umur)\s*[:：]/i.test(line);
+    const labelled =
+      /^(?:age|umur)\s*[:：]/i.test(line);
 
-    const val = line
+    const value = line
       .replace(/^(?:age|umur)\s*[:：]\s*/i, '')
       .trim();
 
-    const normal = ageText(val);
+    const normal = ageText(value);
 
     if (
-      (labelled && (!normal || /^\d+(?:yo|mo|wk|d)$/.test(normal))) ||
-      (!labelled &&
-       /^\d{1,3}\s*[a-z]/i.test(val) &&
-       /^\d+(?:yo|mo|wk|d)$/.test(normal))
+      (
+        labelled &&
+        (!normal || /^\d+(?:yo|mo|wk|d)$/.test(normal))
+      ) ||
+      (
+        !labelled &&
+        /^\d{1,3}\s*[a-z]/i.test(value) &&
+        /^\d+(?:yo|mo|wk|d)$/.test(normal)
+      )
     ) {
       age = normal;
       lines.shift();
@@ -1095,58 +1522,105 @@ function splitDetails(value) {
   };
 }
 
-/* WhatsApp output */
+/* ==========================================
+   FORMAT INDIVIDUAL REFERRAL
+========================================== */
 
-function notes(r) {
-  const plan = numberedPlan(r.p);
+function notes(row) {
+
+  const plan = numberedPlan(row.p);
 
   const who = [
-    r.name,
-    ageText(r.age)
+    row.name,
+    ageText(row.age)
   ].filter(Boolean).join(', ');
 
   return (
     (who ? ' ' + who : '') +
-    (r.suffix ? ' ' + r.suffix : '') +
-    (r.extra ? '\n' + r.extra : '') +
-    (r.d ? '\nDx: ' + r.d : '') +
-    (plan ? '\nPlan:\n' + plan : '')
+
+    (row.suffix
+      ? ' ' + row.suffix
+      : '') +
+
+    (row.extra
+      ? '\n' + row.extra
+      : '') +
+
+    (row.d
+      ? '\nDx: ' + row.d
+      : '') +
+
+    (plan
+      ? '\nPlan:\n' + plan
+      : '')
   );
 }
 
+/* ==========================================
+   GENERATE WHATSAPP OUTPUT
+========================================== */
+
 function output({date, time, spec, items}) {
-  if (!date || !time) return '';
+
+  if (!date || !time) {
+    return '';
+  }
 
   const [year, month, day] = date.split('-');
 
   const person = spec.trim();
-  const colour = specialist(person)?.[1] || '🟢';
+
+  const colour =
+    specialist(person)?.[1] || '🟢';
 
   const title =
-    colour + '⭕️Admission List ' +
-    day + '/' + month + '/' + year.slice(-2) +
-    ' @ ' + time.replace(':', '') +
-    'H⭕️' + colour;
+    colour +
+    '⭕️Admission List ' +
+    day + '/' +
+    month + '/' +
+    year.slice(-2) +
+    ' @ ' +
+    time.replace(':', '') +
+    'H⭕️' +
+    colour;
 
   const top = [
+
     title,
-    'Specialist on-call:' + (person ? ' ' + person : ''),
+
+    'Specialist on-call:' +
+      (person ? ' ' + person : ''),
+
     '',
+
     'Total referral: ' + items.length,
+
     ''
+
   ];
 
   const sections = [];
 
-  for (const g of groups) {
-    const list = items.filter(r => r.g === g);
+  for (const group of groups) {
 
-    top.push(g + ': ' + list.length);
+    const list = items.filter(
+      row => row.g === group
+    );
+
+    top.push(
+      group + ': ' + list.length
+    );
 
     sections.push([
-      g + ' (' + list.length + ')',
-      ...list.map(r => emoji(r.n) + notes(r))
+
+      group + ' (' + list.length + ')',
+
+      ...list.map(
+        row => emoji(row.n) + notes(row)
+      )
+
     ].join('\n\n'));
+
   }
 
   return [
@@ -1155,53 +1629,81 @@ function output({date, time, spec, items}) {
   ].join('\n\n');
 }
 
-function referralCount(n) {
-  return n + (n === 1 ? ' referral' : ' referrals');
+function referralCount(number) {
+
+  return number + (
+    number === 1 ? ' referral' : ' referrals'
+  );
+
 }
 
+/* ==========================================
+   RENDER LIVE COUNTS AND REFERRALS
+========================================== */
+
 function render() {
+
   const rawSpec = $('spec').value.trim();
+
   const matched = specialist(rawSpec);
 
   $('roster').selectedIndex = matched
     ? roster.indexOf(matched)
     : rawSpec ? -1 : roster.length;
 
-  $('live').textContent = 'Live · ' + referralCount(rows.length);
+  $('live').textContent =
+    'Live · ' + referralCount(rows.length);
+
   $('count').textContent = rows.length;
 
   $('stats').replaceChildren();
   $('caseList').replaceChildren();
 
-  for (const g of groups) {
-    const list = rows.filter(r => r.g === g);
+  for (const group of groups) {
+
+    const list = rows.filter(
+      row => row.g === group
+    );
 
     const tag = document.createElement('span');
-    tag.textContent = g + ': ' + list.length;
+
+    tag.textContent =
+      group + ': ' + list.length;
+
     $('stats').append(tag);
 
     const box = document.createElement('section');
+
     const title = document.createElement('h2');
 
-    title.textContent = g + ' (' + list.length + ')';
+    title.textContent =
+      group + ' (' + list.length + ')';
 
     box.append(title);
 
-    for (const r of list) {
+    for (const row of list) {
+
       const article = document.createElement('article');
-      const desc = document.createElement('div');
+
+      const description = document.createElement('div');
+
       const button = document.createElement('button');
 
-      desc.textContent = '#' + r.n + notes(r);
+      description.textContent =
+        '#' + row.n + notes(row);
 
       button.textContent = 'Edit';
-      button.onclick = () => edit(r);
 
-      article.append(desc, button);
+      button.onclick = () => edit(row);
+
+      article.append(description, button);
+
       box.append(article);
+
     }
 
     $('caseList').append(box);
+
   }
 
   $('preview').value = output({
@@ -1210,89 +1712,160 @@ function render() {
     spec: $('spec').value,
     items: rows
   });
+
 }
 
-/* Form controls */
+/* ==========================================
+   SPECIALIST AND DATE CONTROLS
+========================================== */
 
 $('roster').onchange = () => {
+
   $('spec').value = $('roster').value;
+
   render();
+
 };
 
 ['day', 'hour', 'spec'].forEach(id => {
+
   $(id).oninput = render;
+
 });
 
 $('now').onclick = () => {
+
   setNow();
+
   render();
+
 };
 
+/* ==========================================
+   ADD AND UPDATE REFERRALS
+========================================== */
+
 $('num').oninput = () => {
+
   $('num').setCustomValidity('');
+
 };
 
 $('entry').onsubmit = event => {
+
   event.preventDefault();
 
-  const n = $('num').value.trim();
+  const number = $('num').value.trim();
 
-  if (rows.some(r => r !== editing && r.n === n)) {
+  const duplicate = rows.some(
+    row => row !== editing && row.n === number
+  );
+
+  if (duplicate) {
+
     $('num').setCustomValidity(
       'This referral number is already in use.'
     );
 
     $('num').reportValidity();
+
     return;
+
   }
 
   const row = {
-    n,
-    name: tidyName($('personName').value),
-    age: ageText($('personAge').value),
+
+    n: number,
+
+    name: tidyName(
+      $('personName').value
+    ),
+
+    age: ageText(
+      $('personAge').value
+    ),
+
     suffix: $('suffix').value.trim(),
+
     extra: $('extra').value.trim(),
+
     g: $('cat').value,
+
     d: $('dx').value.trim(),
+
     p: $('plan').value.trim()
+
   };
 
   if (editing) {
+
     Object.assign(editing, row);
+
   } else {
+
     rows.push(row);
+
   }
 
   clearEntry();
+
   render();
 
-  notify('#' + n + ' · ' + row.g + ' · Total ' + rows.length);
+  notify(
+    '#' + number +
+    ' · ' + row.g +
+    ' · Total ' + rows.length
+  );
+
 };
+
+/* ==========================================
+   CANCEL, REMOVE AND RESET
+========================================== */
 
 $('cancel').onclick = clearEntry;
 
 $('remove').onclick = () => {
+
   if (
     editing &&
     confirm('Remove referral #' + editing.n + '?')
   ) {
-    rows = rows.filter(r => r !== editing);
+
+    rows = rows.filter(
+      row => row !== editing
+    );
+
     clearEntry();
+
     render();
+
     notify('Referral removed.');
+
   }
+
 };
 
 $('reset').onclick = () => {
+
   if (confirm('Clear all referrals and notes?')) {
+
     init();
+
     window.scrollTo(0, 0);
+
+    notify('All referrals cleared.');
+
   }
+
 };
 
-/* Flexible WhatsApp importer */
+/* ==========================================
+   FLEXIBLE WHATSAPP TEMPLATE IMPORTER
+========================================== */
 
 function parseTemplate(raw) {
+
   const data = {
     date: $('day').value,
     time: $('hour').value,
@@ -1302,41 +1875,65 @@ function parseTemplate(raw) {
 
   const errors = [];
   const warnings = [];
+
   const used = new Set();
   const counts = [];
+
   const sections = new Set();
   const totals = new Set();
+
   const ahead = new Map();
   const firstLines = new Map();
 
-  const clean = s => s
+  // Remove surrounding WhatsApp formatting.
+
+  const clean = value => value
     .replace(/^[\s*_~\x60>›»]+|[\s*_~\x60]+$/gu, '')
     .trim();
 
+  // Recognise different bullet styles.
+
   const bullet =
     /^(?:[•●◦▪▫‣⁃·○◆▶✓✔➤➢🔹🔸]\uFE0F?\s*|[-+*–—]\s+)/u;
+
+  // Normalise line breaks and invisible characters.
 
   const lines = raw
     .replace(/\r\n?/g, '\n')
     .replace(/[\u200B-\u200F\u2060\uFEFF]/g, '')
     .split('\n')
-    .map((v, i) => ({
-      line: i + 1,
-      text: v.replace(/^(?:\s*[>›»])+\s*/, '').trim(),
-      quoted: /^[\s*_~\x60]*[>›»]/u.test(v)
+    .map((value, index) => ({
+
+      line: index + 1,
+
+      text: value
+        .replace(/^(?:\s*[>›»])+\s*/, '')
+        .trim(),
+
+      quoted: /^[\s*_~\x60]*[>›»]/u.test(value)
+
     }))
-    .filter(x => x.text && !/^[-=_•—─]{3,}$/.test(x.text));
+    .filter(item =>
+      item.text &&
+      !/^[-=_•—─]{3,}$/.test(item.text)
+    );
+
+  // Recognise emoji and explicit referral identifiers.
 
   const keycap =
     /^((?:\d\uFE0F?\u20E3\s*|🔟\s*)+|#\s*\d+|(?:case|ref(?:erral)?|no)\.?\s*[:#-]?\s*\d+)\s*[.):\-]?\s*(.*)$/iu;
 
+  // Recognise ordinary numbered referrals.
+
   const numbered =
     /^(?:\(?(\d{1,6})\s*(?:[.)\]:](?!\d)|[-–—]\s*|$)|\[(\d{1,6})\])\s*(.*)$/;
+
+  // Recognise diagnosis and management labels.
 
   const fieldRE =
     /^(dx|diagnosis|diagnoses|plan|plans|management|mx)\b[*_]*\s*[:：\-–—]?\s*[*_]*\s*(.*)$/i;
 
-  const label = s => s
+  const label = value => value
     .normalize('NFKC')
     .replace(/[*_~\x60\uFE0F]/gu, '')
     .replace(/^[\s>›»•●◦▪▫‣⁃·○◆▶✓✔➤➢🔹🔸🔴🟣🔵🟡⚪🟢⭕⚫🟠🟤📋#=–—-]+/u, '')
@@ -1344,150 +1941,254 @@ function parseTemplate(raw) {
     .replace(/\s+/g, ' ')
     .trim();
 
+  /* CATEGORY ALIASES */
+
   const aliases = new Map();
 
   function alias(group, names) {
-    names.forEach(name => aliases.set(name, group));
+
+    names.forEach(name => {
+
+      aliases.set(name, group);
+
+    });
+
   }
 
   alias('Primary', [
-    'primary', 'prim', 'primaryadmission',
+    'primary',
+    'prim',
+    'primaryadmission',
     'primaryadmissions'
   ]);
 
   alias('Peri', [
-    'peri', 'periop', 'perioperative'
+    'peri',
+    'periop',
+    'perioperative'
   ]);
 
   alias('Pending', [
-    'pending', 'pend', 'pendingadmission'
+    'pending',
+    'pend',
+    'pendingadmission'
   ]);
 
   alias('Discharge', [
-    'dc', 'd', 'disch', 'discharge',
-    'discharged', 'discharges'
+    'dc',
+    'd',
+    'disch',
+    'discharge',
+    'discharged',
+    'discharges'
   ]);
 
   alias('AOR Discharge', [
-    'aor', 'aord', 'aordc', 'aordisch',
-    'aordischarge', 'aordischarged',
-    'dcaor', 'dischargeaor', 'daor'
+    'aor',
+    'aord',
+    'aordc',
+    'aordisch',
+    'aordischarge',
+    'aordischarged',
+    'dcaor',
+    'dischargeaor',
+    'daor'
   ]);
 
   alias('Total', [
-    'total', 'totalref', 'totalreferral',
-    'totalreferrals', 'totalcases',
+    'total',
+    'totalref',
+    'totalreferral',
+    'totalreferrals',
+    'totalcases',
     'totalnoofreferrals'
   ]);
 
-  function heading(s) {
-    const t = label(s)
-      .replace(/(\d+)\s*(?:cases?|refs?|referrals?)\b/ig, '$1')
+  /* HEADING DETECTION */
+
+  function heading(value) {
+
+    const text = label(value)
+      .replace(
+        /(\d+)\s*(?:cases?|refs?|referrals?)\b/ig,
+        '$1'
+      )
       .replace(/^(?:\d+[.)]|[a-z]\))\s+/i, '')
       .replace(/[.:;,]+$/, '')
       .trim();
 
-    if (t.length > 100) return null;
+    if (text.length > 100) {
+      return null;
+    }
 
-    const m = t.match(
+    const match = text.match(
       /^([a-z][a-z\s./&-]*?)(?:\s*[:=\-–—]?\s*[(\[{]?\s*(\d+|nil|none|zero)?\s*[)\]}]?)?(?:\s+cases?)?$/i
     );
 
-    if (!m) return null;
+    if (!match) {
+      return null;
+    }
 
-    const k = m[1]
+    const key = match[1]
       .toLowerCase()
       .replace(/[^a-z]/g, '')
       .replace(/cases?$/, '');
 
-    const g = aliases.get(k);
+    const group = aliases.get(key);
 
-    if (!g || (k === 'd' && !m[2] && !/[:(>]/.test(s))) {
+    if (
+      !group ||
+      (
+        key === 'd' &&
+        !match[2] &&
+        !/[:(>]/.test(value)
+      )
+    ) {
       return null;
     }
 
     return [
-      s,
-      g,
-      m[2] === undefined ? '' :
-      /^\d+$/.test(m[2]) ? m[2] : '0'
+      value,
+      group,
+      match[2] === undefined
+        ? ''
+        : /^\d+$/.test(match[2])
+          ? match[2]
+          : '0'
     ];
+
   }
 
-  for (const x of lines) {
-    const m = heading(x.text);
+  // Count repeated headings to distinguish summary and sections.
 
-    if (m) {
-      ahead.set(m[1], (ahead.get(m[1]) || 0) + 1);
+  for (const item of lines) {
+
+    const match = heading(item.text);
+
+    if (match) {
+
+      const group = match[1];
+
+      ahead.set(
+        group,
+        (ahead.get(group) || 0) + 1
+      );
+
     }
+
   }
 
   let group = '';
   let row = null;
   let field = 'notes';
   let last = 0;
+
   let fields = new Set();
+
   let header = false;
   let special = false;
 
-  for (let i = 0; i < lines.length; i++) {
-    const {line, text, quoted} = lines[i];
+  /* MAIN PARSING LOOP */
 
-    const warn = s => warnings.push('Line ' + line + ' — ' + s);
-    const err = s => errors.push('Line ' + line + ' — ' + s);
+  for (let i = 0; i < lines.length; i++) {
+
+    const {
+      line,
+      text,
+      quoted
+    } = lines[i];
+
+    const warn = message => warnings.push(
+      'Line ' + line + ' — ' + message
+    );
+
+    const err = message => errors.push(
+      'Line ' + line + ' — ' + message
+    );
 
     const next = lines[i + 1]?.text || '';
 
     const stripped = label(text)
       .replace(/[\p{Extended_Pictographic}\s\uFE0F]+$/gu, '');
 
-    let m;
-    let s = text;
+    let match;
 
-    if (/^admissions?\s*(?:list|handover)\b/i.test(stripped)) {
+    let current = text;
+
+    /* ADMISSION LIST HEADER */
+
+    if (
+      /^admissions?\s*(?:list|handover)\b/i.test(stripped)
+    ) {
+
       if (header || group) {
+
         err('Repeated or misplaced title.');
+
         continue;
+
       }
 
       header = true;
 
       const body = clean(
-        stripped.replace(/^admissions?\s*(?:list|handover)\b/i, '')
+        stripped.replace(
+          /^admissions?\s*(?:list|handover)\b/i,
+          ''
+        )
       );
 
       if (
         !body ||
         /^DD\/MM\/YY(?:YY)?\s*@\s*HH:?MMH?$/i.test(body)
       ) {
+
         warn('Using the date and time on the pad.');
+
         continue;
+
       }
 
-      m = body.match(
+      match = body.match(
         /^(.*?)\s*(\d{1,2})[\/.-](\d{1,2})[\/.-](20\d\d|\d\d)\s*(?:@|at|\s)\s*(\d{1,2})[:.]?(\d\d)\s*(?:h|hrs?)?$/i
       );
 
-      if (!m) {
+      if (!match) {
+
         if (!/\d/.test(body)) {
+
           data.specialist = clean(
             body.replace(/^[:\s-]+/, '')
           );
 
-          warn('Title has no date or time. Check the pad.');
+          warn(
+            'Title has no date or time. Check the pad.'
+          );
+
           continue;
+
         }
 
         err('Check the date and time in the title.');
+
         continue;
+
       }
 
-      const [, name, dd, mm, yy, hh, min] = m;
+      const [
+        ,
+        name,
+        dd,
+        mm,
+        yy,
+        hh,
+        min
+      ] = match;
 
       const date =
-        '20' + yy.slice(-2) + '-' +
-        mm.padStart(2, '0') + '-' +
-        dd.padStart(2, '0');
+        '20' + yy.slice(-2) +
+        '-' + mm.padStart(2, '0') +
+        '-' + dd.padStart(2, '0');
 
       const test = new Date(date + 'T00:00Z');
 
@@ -1497,15 +2198,23 @@ function parseTemplate(raw) {
         +hh > 23 ||
         +min > 59
       ) {
+
         err('Invalid date or time.');
+
         continue;
+
       }
 
       data.date = date;
-      data.time = hh.padStart(2, '0') + ':' + min;
+
+      data.time =
+        hh.padStart(2, '0') + ':' + min;
 
       const titleName = clean(
-        name.replace(/^[\s:|–-]+|[\s:|–-]+$/g, '')
+        name.replace(
+          /^[\s:|–-]+|[\s:|–-]+$/g,
+          ''
+        )
       );
 
       if (
@@ -1513,85 +2222,138 @@ function parseTemplate(raw) {
         data.specialist &&
         nameKey(titleName) !== nameKey(data.specialist)
       ) {
+
         err('Conflicting specialists.');
+
       } else if (titleName) {
+
         data.specialist = titleName;
+
       }
 
       continue;
+
     }
 
-    m = clean(text).match(
+    /* SPECIALIST ON-CALL LINE */
+
+    match = clean(text).match(
       /^specialist\s+on[- ]?call\s*[*_]*\s*[:：-]\s*(.*)$/i
     );
 
-    if (m) {
+    if (match) {
+
       if (special || group) {
+
         err('Repeated or misplaced specialist.');
+
         continue;
+
       }
 
       special = true;
 
-      const name = clean(m[1]);
+      const name = clean(match[1]);
 
       if (
         name &&
         data.specialist &&
         nameKey(name) !== nameKey(data.specialist)
       ) {
+
         err('Conflicting specialists.');
+
       } else if (name) {
+
         data.specialist = name;
+
       }
 
       continue;
+
     }
 
-    m = row &&
-        field === 'plan' &&
-        !quoted &&
-        (numbered.test(text) || bullet.test(text)) &&
-        !/\(\s*\d+\s*\)\s*[*_]*$/.test(text)
+    if (/^(?:[-=_•]{3,})$/.test(text)) {
+      continue;
+    }
+
+    /* CATEGORY OR SUMMARY DETECTION */
+
+    match = (
+      row &&
+      field === 'plan' &&
+      !quoted &&
+      (numbered.test(text) || bullet.test(text)) &&
+      !/\(\s*\d+\s*\)\s*[*_]*$/.test(text)
+    )
       ? null
       : heading(text);
 
-    if (m) {
-      const g = m[1];
-      const count = m[2];
+    if (match) {
 
-      ahead.set(g, (ahead.get(g) || 1) - 1);
+      const category = match[1];
+      const count = match[2];
+
+      ahead.set(
+        category,
+        (ahead.get(category) || 1) - 1
+      );
 
       const plain =
-        count === '' && !/[:：()\[\]]/.test(text);
+        count === '' &&
+        !/[:：()\[\]]/.test(text);
 
       const summary = !group && (
-        g === 'Total' ||
-        (ahead.get(g) > 0 && !!heading(next)) ||
+
+        category === 'Total' ||
+
+        (
+          ahead.get(category) > 0 &&
+          !!heading(next)
+        ) ||
+
         (
           count !== '' &&
           /[:：]/.test(text) &&
           (!next || heading(next))
         )
+
       );
 
       if (summary) {
-        if (totals.has(g)) {
-          warn('Repeated count for ' + g + '. Recalculated.');
+
+        if (totals.has(category)) {
+
+          warn(
+            'Repeated count for ' +
+            category +
+            '. Recalculated.'
+          );
+
         }
 
-        totals.add(g);
+        totals.add(category);
 
         if (count !== '') {
-          counts.push({g, count: +count, line});
+
+          counts.push({
+            g: category,
+            count: +count,
+            line
+          });
+
         }
 
         continue;
+
       }
 
-      if (g === 'Total') {
+      if (category === 'Total') {
+
         err('Unexpected total inside referrals.');
+
         continue;
+
       }
 
       if (
@@ -1600,8 +2362,8 @@ function parseTemplate(raw) {
         !quoted &&
         (
           bullet.test(text) ||
-          sections.has(g) ||
-          ahead.get(g) > 0 ||
+          sections.has(category) ||
+          ahead.get(category) > 0 ||
           !next ||
           (
             !keycap.test(next) &&
@@ -1610,333 +2372,617 @@ function parseTemplate(raw) {
           )
         )
       ) {
-        warn('Kept as text for the current referral.');
+
+        warn(
+          'Kept as text for the current referral.'
+        );
+
       } else {
-        if (sections.has(g)) {
-          warn('Combined another ' + g + ' section.');
+
+        if (sections.has(category)) {
+
+          warn(
+            'Combined another ' +
+            category +
+            ' section.'
+          );
+
         }
 
-        group = g;
-        sections.add(g);
+        group = category;
+
+        sections.add(category);
+
         row = null;
 
         if (count !== '') {
-          counts.push({g, count: +count, line});
+
+          counts.push({
+            g: category,
+            count: +count,
+            line
+          });
+
         }
 
         continue;
+
       }
+
     }
 
     if (!group) {
+
       err('Expected a category before this line.');
+
       continue;
+
     }
 
-    const bare = s.replace(bullet, '');
+    /* REFERRAL IDENTIFICATION */
+
+    const bare = current.replace(bullet, '');
+
     const hard = clean(bare).match(keycap);
+
     const num = clean(bare).match(numbered);
-    const dot = bullet.test(s);
+
+    const dot = bullet.test(current);
 
     const nextField = clean(
       next.replace(bullet, '')
     ).match(fieldRE);
 
     const startDx =
-      nextField && /^(dx|diagnos)/i.test(nextField[1]);
+      nextField &&
+      /^(dx|diagnos)/i.test(nextField[1]);
 
-    const startsField = fieldRE.test(clean(bare));
+    const startsField =
+      fieldRE.test(clean(bare));
 
     const age =
       /\b\d{1,3}\s*(?:yo|y\/o|yrs?|years? old)\b/i.test(bare);
 
-    const inField = row && field !== 'notes';
+    const inField =
+      row && field !== 'notes';
+
+    // Distinguish plan numbering from referral numbering.
 
     const implied =
-      !row && !hard && !num && !dot &&
+      !row &&
+      !hard &&
+      !num &&
+      !dot &&
       (startsField || nextField);
 
     const newBlock = implied || (
+
       !!(num || dot) &&
+
       (
         !row ||
+
         (!inField && !startsField) ||
+
         (
           inField &&
           !startsField &&
           (
             startDx ||
             age ||
-            (nextField && field === 'plan' && line > last + 1)
+            (
+              nextField &&
+              field === 'plan' &&
+              line > last + 1
+            )
           )
         )
       )
+
     );
 
     if (hard || newBlock) {
+
       const number = hard
-        ? hard[1].replace(/🔟/g, '10').replace(/\D/g, '')
-        : num ? (num[1] || num[2]) : '';
+        ? hard[1]
+            .replace(/🔟/g, '10')
+            .replace(/\D/g, '')
+        : num
+          ? (num[1] || num[2])
+          : '';
 
       if (
         number &&
-        (!/^[1-9]\d{0,5}$/.test(number) || used.has(number))
+        (
+          !/^[1-9]\d{0,5}$/.test(number) ||
+          used.has(number)
+        )
       ) {
-        err('Duplicate or invalid referral #' + number + '.');
+
+        err(
+          'Duplicate or invalid referral #' +
+          number + '.'
+        );
+
         continue;
+
       }
 
-      if (number) used.add(number);
+      if (number) {
+        used.add(number);
+      }
 
       if (!hard && inField) {
-        warn('Interpreted as a new referral. Check the preview.');
+
+        warn(
+          'Interpreted as a new referral. Check the preview.'
+        );
+
       }
 
       row = {
+
         number,
         category: group,
         notes: '',
         dx: '',
         plan: ''
+
       };
 
       firstLines.set(row, line);
+
       data.cases.push(row);
 
       fields = new Set();
+
       field = 'notes';
+
       last = line;
 
-      s = hard ? hard[2] : num ? num[3] : bare;
+      current = hard
+        ? hard[2]
+        : num
+          ? num[3]
+          : bare;
 
-      if (!s) continue;
-    }
-
-    if (!row) {
-      err('Start a referral with an emoji, number or bullet.');
-      continue;
-    }
-
-    m = clean(s.replace(bullet, '')).match(fieldRE);
-
-    if (m) {
-      field = /^(dx|diagnos)/i.test(m[1]) ? 'dx' : 'plan';
-
-      if (fields.has(field)) {
-        warn('Repeated ' + field + '. Check for a missing referral.');
-
-        row[field] += '\n' + s;
-        last = line;
+      if (!current) {
         continue;
       }
 
-      fields.add(field);
-      row[field] = m[2];
-      last = line;
+    }
+
+    if (!row) {
+
+      err(
+        'Start a referral with an emoji, number or bullet.'
+      );
+
       continue;
+
     }
 
-    if (/^#\S+|^[^:]+\(\d+\)\s*$/.test(s)) {
-      warn('Check this line. Kept with the current referral.');
+    /* DX AND PLAN DETECTION */
+
+    match = clean(
+      current.replace(bullet, '')
+    ).match(fieldRE);
+
+    if (match) {
+
+      field = /^(dx|diagnos)/i.test(match[1])
+        ? 'dx'
+        : 'plan';
+
+      if (fields.has(field)) {
+
+        warn(
+          'Repeated ' + field +
+          '. Check for a missing referral.'
+        );
+
+        row[field] += '\n' + current;
+
+        last = line;
+
+        continue;
+
+      }
+
+      fields.add(field);
+
+      row[field] = match[2];
+
+      last = line;
+
+      continue;
+
     }
 
-    if (row[field] && line > last + 1 && (num || dot) && inField) {
-      warn('Kept under ' + field + '. Check the referral boundary.');
+    /* MULTILINE CONTENT */
+
+    if (
+      /^#\S+|^[^:]+\(\d+\)\s*$/.test(current)
+    ) {
+
+      warn(
+        'Check this line. Kept with the current referral.'
+      );
+
     }
 
-    if (!hard && !newBlock && field === 'notes' && row.notes) {
-      warn('Kept as a continuation of the current referral.');
+    if (
+      row[field] &&
+      line > last + 1 &&
+      (num || dot) &&
+      inField
+    ) {
+
+      warn(
+        'Kept under ' + field +
+        '. Check the referral boundary.'
+      );
+
+    }
+
+    if (
+      !hard &&
+      !newBlock &&
+      field === 'notes' &&
+      row.notes
+    ) {
+
+      warn(
+        'Kept as a continuation of the current referral.'
+      );
+
     }
 
     row[field] += (
-      row[field] ? '\n'.repeat(Math.max(1, line - last)) : ''
-    ) + s;
+
+      row[field]
+        ? '\n'.repeat(Math.max(1, line - last))
+        : ''
+
+    ) + current;
 
     last = line;
+
   }
+
+  /* ASSIGN NUMBERS TO UNNUMBERED REFERRALS */
 
   let nextID = 1;
 
   for (const item of data.cases) {
+
     if (!item.number) {
-      while (used.has(String(nextID))) nextID++;
+
+      while (used.has(String(nextID))) {
+        nextID++;
+      }
 
       item.number = String(nextID++);
+
       used.add(item.number);
 
       warnings.push(
+
         'Line ' + firstLines.get(item) +
+
         ' — Unnumbered referral assigned #' +
-        item.number + '. Verify before applying.'
+
+        item.number +
+
+        '. Verify before applying.'
+
       );
+
     }
+
   }
+
+  /* VALIDATE IMPORT */
 
   if (
     !sections.size &&
     !(
       totals.size === 6 &&
       counts.length === 6 &&
-      counts.every(x => x.count === 0)
+      counts.every(item => item.count === 0)
     )
   ) {
+
     errors.push('No referral sections found.');
+
   }
 
-  if (!data.cases.length && counts.some(x => x.count > 0)) {
-    errors.push('Non-zero counts but no referrals found.');
+  if (
+    !data.cases.length &&
+    counts.some(item => item.count > 0)
+  ) {
+
+    errors.push(
+      'Non-zero counts but no referrals found.'
+    );
+
   }
 
   if (!data.date || !data.time) {
+
     errors.push('Please set the date and time.');
+
   }
 
   if (!header) {
-    warnings.push('Using the date and time on the pad.');
+
+    warnings.push(
+      'Using the date and time on the pad.'
+    );
+
   }
 
+  /* RECALCULATE ACTUAL TOTALS */
+
   for (const {g, count, line} of counts) {
+
     const actual = g === 'Total'
       ? data.cases.length
-      : data.cases.filter(x => x.category === g).length;
+      : data.cases.filter(
+          item => item.category === g
+        ).length;
 
     if (count !== actual) {
+
       const target =
-        g !== 'Total' && !sections.has(g) && count > 0
+        g !== 'Total' &&
+        !sections.has(g) &&
+        count > 0
           ? errors
           : warnings;
 
       target.push(
-        'Line ' + line + ' — ' +
-        g + ' shows ' + count +
-        ', found ' + actual + '. Check before applying.'
+
+        'Line ' + line +
+
+        ' — ' + g +
+
+        ' shows ' + count +
+
+        ', found ' + actual +
+
+        '. Check before applying.'
+
       );
+
     }
+
   }
 
   const missing = groups.filter(
-    g => !sections.has(g) && !totals.has(g)
+
+    group =>
+      !sections.has(group) &&
+      !totals.has(group)
+
   );
 
   if (missing.length) {
-    warnings.push('Assumed zero for ' + missing.join(', ') + '.');
+
+    warnings.push(
+
+      'Assumed zero for ' +
+      missing.join(', ') +
+      '.'
+
+    );
+
   }
 
+  /* RETURN PARSED REFERRALS */
+
   return {
+
     errors,
+
     warnings,
+
     data: {
+
       date: data.date,
+
       time: data.time,
+
       spec: data.specialist,
+
       items: data.cases.map(item => ({
+
         n: item.number,
+
         g: item.category,
+
         ...splitDetails(item.notes),
+
         d: item.dx,
+
         p: item.plan
+
       }))
+
     }
+
   };
+
 }
 
-/* Import actions */
+/* ==========================================
+   IMPORT DIALOG ACTIONS
+========================================== */
 
 function invalidateImport() {
+
   pendingImport = null;
+
   $('apply').hidden = true;
+
   $('sample').hidden = true;
+
   $('sample').value = '';
+
   $('issues').textContent = '';
+
 }
 
 $('openImport').onclick = () => {
+
   $('importer').showModal();
+
   $('paste').focus();
+
 };
 
 $('dismiss').onclick = () => {
+
   $('importer').close();
+
 };
 
 $('importer').onclose = () => {
+
   invalidateImport();
+
   $('paste').value = '';
+
 };
 
 $('paste').oninput = invalidateImport;
 
 $('wipe').onclick = () => {
+
   $('paste').value = '';
+
   invalidateImport();
+
   $('paste').focus();
+
 };
 
+/* PREVIEW IMPORT */
+
 $('inspect').onclick = () => {
+
   invalidateImport();
 
-  const {data, errors, warnings} = parseTemplate(
-    $('paste').value
-  );
+  const {
+    data,
+    errors,
+    warnings
+  } = parseTemplate($('paste').value);
 
   $('issues').textContent = (
+
     errors.length
-      ? 'Fix these issues before importing.\n' + errors.join('\n')
+
+      ? 'Fix these issues before importing.\n' +
+        errors.join('\n')
+
       : referralCount(data.items.length) +
         ' · Review before replacing the list.'
+
   ) + (
-    warnings.length ? '\n' + warnings.join('\n') : ''
+
+    warnings.length
+      ? '\n' + warnings.join('\n')
+      : ''
+
   );
 
   if (!errors.length) {
+
     pendingImport = data;
+
     $('sample').value = output(data);
+
     $('sample').hidden = false;
+
     $('apply').hidden = false;
+
   }
 
-  $('issues').scrollIntoView({block: 'nearest'});
+  $('issues').scrollIntoView({
+    block: 'nearest'
+  });
+
 };
 
-$('apply').onclick = () => {
-  const x = pendingImport;
+/* APPLY IMPORT */
 
-  if (!x) return;
+$('apply').onclick = () => {
+
+  const imported = pendingImport;
+
+  if (!imported) {
+    return;
+  }
 
   const approved = confirm(
+
     'Replace the current list (' +
+
     referralCount(rows.length) +
+
     ') and any draft with the imported list (' +
-    referralCount(x.items.length) + ')?'
+
+    referralCount(imported.items.length) +
+
+    ')?'
+
   );
 
-  if (!approved) return;
+  if (!approved) {
+    return;
+  }
 
-  rows = x.items;
-  $('day').value = x.date;
-  $('hour').value = x.time;
-  $('spec').value = x.spec;
+  rows = imported.items;
+
+  $('day').value = imported.date;
+
+  $('hour').value = imported.time;
+
+  $('spec').value = imported.spec;
+
   $('cat').selectedIndex = 0;
 
   clearEntry();
+
   render();
 
   $('importer').close();
 
   window.scrollTo(0, 0);
 
-  notify(referralCount(rows.length) + ' imported.');
+  notify(
+    referralCount(rows.length) + ' imported.'
+  );
+
 };
 
-/* Copy and WhatsApp sharing */
+/* ==========================================
+   OUTPUT VALIDATION
+========================================== */
 
 function readyPreview() {
+
   const preview = $('preview');
 
   if (!preview.value) {
+
     window.scrollTo(0, 0);
+
     notify('Enter the date and time.');
+
     return null;
+
   }
 
   if (
@@ -1946,88 +2992,175 @@ function readyPreview() {
     $('dx').value ||
     $('plan').value
   ) {
+
     $('entry').scrollIntoView();
+
     notify('Save or clear the draft first.');
+
     return null;
+
   }
 
   return preview;
+
 }
 
+/* ==========================================
+   COPY WHATSAPP OUTPUT
+========================================== */
+
 async function copyOutput() {
+
   const preview = readyPreview();
 
-  if (!preview) return;
+  if (!preview) {
+    return;
+  }
 
   try {
-    await navigator.clipboard.writeText(preview.value);
+
+    await navigator.clipboard.writeText(
+      preview.value
+    );
+
     notify('Text copied.');
+
   } catch {
+
     $('panel').scrollIntoView();
 
     preview.focus();
+
     preview.select();
-    preview.setSelectionRange(0, preview.value.length);
+
+    preview.setSelectionRange(
+      0,
+      preview.value.length
+    );
 
     try {
+
       if (document.execCommand('copy')) {
+
         notify('Text copied.');
+
         return;
+
       }
+
     } catch {}
 
-    notify('Press and hold the text, then choose Copy.');
+    notify(
+      'Press and hold the text, then choose Copy.'
+    );
+
   }
+
 }
 
 $('copy').onclick = copyOutput;
+
 $('copy2').onclick = copyOutput;
 
+/* ==========================================
+   SEND TO WHATSAPP
+========================================== */
+
 function shareText() {
+
   const preview = readyPreview();
 
-  if (!preview) return '';
-
-  if (!rows.length) {
-    notify('Add or import a referral before sharing.');
+  if (!preview) {
     return '';
   }
 
+  if (!rows.length) {
+
+    notify(
+      'Add or import a referral before sharing.'
+    );
+
+    return '';
+
+  }
+
   return preview.value;
+
+}
+
+function openWhatsApp(uri) {
+
+  window.location.assign(uri);
+
 }
 
 $('sendWA').onclick = () => {
+
   const text = shareText();
 
-  if (!text) return;
+  if (!text) {
+    return;
+  }
 
   try {
-    window.location.assign(
-      'whatsapp://send?text=' + encodeURIComponent(text)
-    );
+
+    // Open the installed WhatsApp application.
+    // Leave recipient selection to the user.
+
+    const uri =
+      'whatsapp://send?text=' +
+      encodeURIComponent(text);
+
+    openWhatsApp(uri);
+
   } catch {
-    notify('Could not open WhatsApp. Use Copy instead.');
+
+    notify(
+      'Could not open WhatsApp. Use Copy instead.'
+    );
+
   }
+
 };
+
+/* ==========================================
+   NATIVE DEVICE SHARE SHEET
+========================================== */
 
 $('deviceShare').hidden =
   typeof navigator.share !== 'function';
 
 $('deviceShare').onclick = async () => {
+
   const text = shareText();
 
-  if (!text) return;
+  if (!text) {
+    return;
+  }
 
   try {
-    await navigator.share({text});
+
+    await navigator.share({
+      text
+    });
+
   } catch (error) {
+
     if (error.name !== 'AbortError') {
-      notify('Sharing is unavailable. Use Copy instead.');
+
+      notify(
+        'Sharing is unavailable. Use Copy instead.'
+      );
+
     }
+
   }
+
 };
 
-/* Light and dark mode */
+/* ==========================================
+   LIGHT, DARK AND SYSTEM MODE
+========================================== */
 
 const preference = window.matchMedia(
   '(prefers-color-scheme: dark)'
@@ -2036,28 +3169,46 @@ const preference = window.matchMedia(
 let mode = 0;
 
 function paint() {
-  const dark =
-    mode === 2 || (mode === 0 && preference.matches);
 
-  document.documentElement.classList.toggle('dark', dark);
+  const dark =
+    mode === 2 ||
+    (mode === 0 && preference.matches);
+
+  document.documentElement.classList.toggle(
+    'dark',
+    dark
+  );
 
   $('theme').textContent = [
+
     '🌓 Auto',
+
     '☀️ Light',
+
     '🌙 Dark'
+
   ][mode];
 
   $('theme').title = 'Switch theme';
+
 }
 
-preference.addEventListener('change', paint);
+preference.addEventListener(
+  'change',
+  paint
+);
 
 $('theme').onclick = () => {
+
   mode = (mode + 1) % 3;
+
   paint();
+
 };
 
-/* Navigation */
+/* ==========================================
+   NAVIGATION BUTTONS
+========================================== */
 
 const navigation = [
   ['addTab', 'entry'],
@@ -2066,20 +3217,37 @@ const navigation = [
 ];
 
 for (const [button, target] of navigation) {
+
   $(button).onclick = () => {
-    document.querySelectorAll('.tabs button').forEach(b => {
-      b.setAttribute('aria-pressed', b.id === button);
+
+    document.querySelectorAll(
+      '.tabs button'
+    ).forEach(item => {
+
+      item.setAttribute(
+        'aria-pressed',
+        item.id === button
+      );
+
     });
 
     $(target).scrollIntoView({
       behavior: 'smooth',
       block: 'start'
     });
+
   };
+
 }
 
+/* ==========================================
+   START APPLICATION
+========================================== */
+
 paint();
+
 init();
+
 </script>
 
 </body>
